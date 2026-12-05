@@ -3,31 +3,31 @@
 /* ---------------------------------------------------------------------------
    Display typeface
 
-   The Figma file uses "Gelica" for all display/heading text. Gelica is a
-   licensed font and is not bundled here. Drop the licensed web files into
-   src/assets/fonts/ and uncomment the @font-face blocks below — every heading
-   picks it up automatically through --font-display.
+   Every heading in the Figma file is set in Gelica. It is a licensed font, so
+   the files are not in this repository: drop Gelica-Regular.woff2 and
+   Gelica-Medium.woff2 into public/fonts/ and the headings pick it up on the
+   next reload, with no code change. See public/fonts/README.md for the two
+   ways to get them.
 
-   Until then headings fall back to Newsreader (Google Fonts), the closest
-   free match in weight, contrast and x-height.
+   Until then the browser 404s on these two files and falls back to Newsreader,
+   the closest free match. font-display: swap means the fallback paints
+   immediately, so a missing Gelica costs nothing but the request.
 --------------------------------------------------------------------------- */
 
-/*
 @font-face {
   font-family: 'Gelica';
-  src: url('./assets/fonts/Gelica-Regular.woff2') format('woff2');
+  src: url('/fonts/Gelica-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Gelica';
-  src: url('./assets/fonts/Gelica-Medium.woff2') format('woff2');
+  src: url('/fonts/Gelica-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
-*/
 
 @theme {
   /* Foundation / Brand Green */
@@ -49,7 +49,8 @@
   --color-neutral-30: #eef1f2;
 
   /* Type families */
-  --font-display: 'Gelica', 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* 'gelica' is the family name an Adobe Fonts web project serves. */
+  --font-display: 'Gelica', 'gelica', 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-ui: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
