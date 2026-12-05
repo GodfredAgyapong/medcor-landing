@@ -166,6 +166,28 @@ python scripts/optimize-assets.py
 It only adds files. The original PNGs are still on disk, unreferenced by the
 build — delete them whenever you are happy with the result.
 
+## Link preview
+
+`public/og-image.png` is the card Slack, WhatsApp, X, LinkedIn and iMessage
+show when the URL is pasted. 1200x630, the ratio every platform crops to, and
+166 KB — under WhatsApp's 600 KB ceiling for an inline preview.
+
+Regenerate it with:
+
+```
+python scripts/make-og-image.py
+```
+
+It composes at 2400x1260 and downsamples with Lanczos. Nothing is ever scaled
+up: the product shot comes from the 4096px Figma export and the type is drawn
+from real Newsreader and Inter files at 2x, so no part of the card is resampled
+above its source. Inputs live in `design-source/og/` (gitignored).
+
+The `og:image` and `twitter:image` tags in `index.html` are **absolute URLs** —
+the platforms fetch the image from their own servers, so a relative path
+resolves to nothing. If the site moves to a custom domain, update those two
+tags, `og:url` and the canonical link.
+
 ## Performance
 
 Measured on the deployed site, desktop, before and after:
