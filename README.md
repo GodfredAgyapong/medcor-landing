@@ -211,11 +211,11 @@ round-trip on the critical path.
 far more resolution and bitrate than they are shown at. `npm run
 optimize:videos` re-encodes them, capped at 2x their rendered size, audio
 stripped, `faststart` on, and a keyframe every 10 frames on the scrubbed clip
-so scroll scrubbing stays smooth. It needs ffmpeg, which is deliberately not a
-project dependency:
+so scroll scrubbing stays smooth. It needs ffmpeg. `--no-save` keeps it out of
+`package.json`, so Vercel never downloads an 80 MB binary during a build:
 
 ```
-npm i -D ffmpeg-static
+npm i --no-save ffmpeg-static
 npm run optimize:videos
 ```
 
