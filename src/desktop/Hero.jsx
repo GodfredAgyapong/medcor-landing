@@ -1,0 +1,42 @@
+import AppDownloadPill from './AppDownloadPill'
+import heroMockup from '../assets/images/hero-app-mockup.webp'
+
+export default function Hero() {
+  return (
+    <section id="top" className="relative h-[667px] w-full overflow-hidden bg-brand-500">
+      <div className="relative mx-auto h-full w-full max-w-[1440px]">
+        {/* Product mockup */}
+        <img
+          src={heroMockup}
+          alt="The Medcor web app and mobile app side by side"
+          className="pointer-events-none absolute top-[calc(50%-3px)] left-[629px] h-[399px] w-[754px] -translate-y-1/2 object-cover"
+        />
+
+        {/* Copy + actions */}
+        <div className="absolute top-1/2 left-[101px] flex w-[549px] -translate-y-1/2 flex-col gap-12">
+          <div className="flex flex-col gap-[45px] text-white">
+            {/* Two 49px lines with a 16px gap — a 114px block, as in the design. */}
+            <h1 className="font-display text-[64px]">
+              <span className="block mb-4 leading-[49px]">Every kind of care,</span>
+              <span className="block leading-[49px]">in one place</span>
+            </h1>
+            <p className="w-[429px] text-[16px] leading-6 font-normal">
+              Find a specialist, a hospital bed, a lab test or your medicine in minutes. No phone
+              calls, no queues.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-[13px]">
+            <AppDownloadPill />
+            <button
+              type="button"
+              className="flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-colors hover:bg-brand-50 hover:text-brand-900"
+            >
+              Join Waitlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
