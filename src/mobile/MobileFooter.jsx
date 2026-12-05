@@ -34,7 +34,7 @@ const LINK_GROUPS = [
   {
     title: 'Company',
     links: [
-      { label: 'About Medairbnb', href: SECTIONS.services },
+      { label: 'About Medcor', href: SECTIONS.services },
       { label: 'For Hospitals', href: linkOr(LINKS.waitlist) },
       { label: 'Contact Us', href: telHref(LINKS.phone) },
     ],

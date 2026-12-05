@@ -12,7 +12,7 @@ export default function NavBar() {
     <header className="absolute inset-x-0 top-0 z-50">
       <nav className="container-page flex h-20 items-center justify-between">
         <a href="#top" className="font-display text-[24px] leading-7 text-brand-50">
-          Medairbnb
+          Medcor
         </a>
 
         <div className="flex h-10 items-center gap-8">

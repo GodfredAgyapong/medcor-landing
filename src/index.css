@@ -226,6 +226,38 @@
   }
 }
 
+/*
+  Accordion rows. Animating grid-template-rows from 0fr to 1fr gives a real
+  height transition without measuring the content, and the row collapses to
+  nothing when closed. Guarded, so reduced motion still snaps open.
+*/
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.accordion-panel > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-panel {
+    transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.3, 1);
+  }
+  /*
+    Tailwind v4's rotate-* utilities set the standalone `rotate` property, not
+    `transform`, so transitioning `transform` alone does nothing here.
+  */
+  .accordion-caret {
+    transition:
+      rotate 0.32s cubic-bezier(0.25, 0.8, 0.3, 1),
+      transform 0.32s cubic-bezier(0.25, 0.8, 0.3, 1);
+  }
+}
+
 /* Problem cards: snap as they are swiped or stepped through. */
 .snap-row {
   scroll-snap-type: x mandatory;

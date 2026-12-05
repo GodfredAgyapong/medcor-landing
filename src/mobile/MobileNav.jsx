@@ -33,7 +33,7 @@ export default function MobileNav() {
     <>
       <header className="flex h-16 w-full items-center justify-between bg-brand-500 py-2.5 pr-3 pl-6">
         <a href="#top" className="font-display text-[20px] leading-[23.333px] whitespace-nowrap text-brand-50">
-          Medairbnb
+          Medcor
         </a>
         <button
           type="button"
@@ -52,7 +52,7 @@ export default function MobileNav() {
         <div className="fixed inset-0 z-50 flex flex-col items-start gap-2 bg-brand-500 px-6 pb-8">
           <div className="flex h-16 w-full items-center justify-between">
             <span className="font-display text-[20px] leading-[23.333px] whitespace-nowrap text-brand-50">
-              Medairbnb
+              Medcor
             </span>
             <button
               type="button"

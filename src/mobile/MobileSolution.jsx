@@ -74,7 +74,7 @@ export default function MobileSolution() {
         role="tabpanel"
         id={`m-panel-${active.id}`}
         aria-labelledby={`m-tab-${active.id}`}
-        className="relative flex w-[calc(100%-48px)] flex-col items-start overflow-hidden rounded-[24px] bg-white"
+        className="relative -mt-4 flex w-[calc(100%-48px)] flex-col items-start overflow-hidden rounded-[24px] bg-white"
       >
         <div className="aspect-square w-full shrink-0">
           {active.media ? (

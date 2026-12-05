@@ -8,7 +8,7 @@ import step4Icon from '../assets/icons/steps/step-4.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
 import Reveal from '../shared/Reveal'
-import useScrubbedVideo from '../hooks/useScrubbedVideo'
+import useInViewVideo from '../hooks/useInViewVideo'
 
 const STEPS = [
   {
@@ -71,18 +71,21 @@ function Step({ step, isOpen, onToggle }) {
             aria-hidden="true"
             width="32"
             height="32"
-            className={`block size-8 shrink-0 transition-transform duration-200 ${
-              isOpen ? 'rotate-180' : ''
-            }`}
+            className={`accordion-caret block size-8 shrink-0 ${isOpen ? 'rotate-180' : ''}`}
           />
         </button>
       </h3>
       <div
         id={`step-detail-${step.id}`}
-        hidden={!isOpen}
-        className="pt-2 pr-10 text-[14px] leading-5 font-normal text-grey-900"
+        className="accordion-panel"
+        data-open={isOpen ? 'true' : 'false'}
+        aria-hidden={!isOpen}
       >
-        {step.detail}
+        <div>
+          <p className="pt-2 pr-10 text-[14px] leading-5 font-normal text-grey-900">
+            {step.detail}
+          </p>
+        </div>
       </div>
     </li>
   )
@@ -91,7 +94,7 @@ function Step({ step, isOpen, onToggle }) {
 export default function HowItWorks() {
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
-  const [sectionRef, videoRef, shouldLoad] = useScrubbedVideo()
+  const [sectionRef, videoRef, shouldLoad] = useInViewVideo()
 
   return (
     <section
@@ -148,10 +151,11 @@ export default function HowItWorks() {
 
         {/* Walkthrough animation */}
         <div className="absolute top-[213px] left-[625px] h-[485px] w-[715px] overflow-hidden rounded-[32px] bg-white">
-          {/* Playhead follows scroll — see useScrubbedVideo. */}
+          {/* Plays while the section is on screen, see useInViewVideo. */}
           <video
             ref={videoRef}
             {...(shouldLoad ? { src: '/videos/how-it-works-animation.mp4' } : {})}
+            loop
             muted
             playsInline
             preload={shouldLoad ? 'auto' : 'none'}

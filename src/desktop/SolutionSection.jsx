@@ -130,7 +130,7 @@ export default function SolutionSection() {
         </div>
 
         {/* Panel — only the active one renders, so its copy can crossfade */}
-        <div className="mt-16">
+        <div className="mt-4">
           <CategoryPanel category={active} />
         </div>
       </div>

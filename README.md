@@ -75,7 +75,7 @@ Differences from desktop, all taken from the mobile design rather than invented:
 - The waitlist CTA becomes an "App Promo" section with the phone photo below
   the copy.
 - The footer links are a 2x2 grid, and the mobile design lists different
-  labels — "For Teams" with Accreditation, and "About Medairbnb".
+  labels - "For Teams" with Accreditation.
 - The footer wordmark shows in **full**, by request. The design clips it to a
   38px strip; here it is capped at the design's 93.37px and shrinks on narrower
   phones so it always fits between the gutters. This makes the mobile footer
@@ -103,7 +103,7 @@ plain static page.
 | Problem snap-scroll | both | `scroll-snap-type: x mandatory`; desktop adds prev/next arrows that step one card (420px) and fade out at each end |
 | Solution crossfade | both | only the active panel renders; its copy is keyed so it re-animates, while the media sits outside that key so tabs sharing a clip reuse the same `<video>` and never restart |
 | Bento hover | desktop | `scale: 1.03` on the screenshot inside its rounded window — the standalone `scale` property, which composes with the Tailwind `translate` two of those crops depend on |
-| Video scrub | both | `useScrubbedVideo` maps the How It Works section's travel through the viewport onto `currentTime`; falls back to autoplay+loop under reduced motion or if metadata never loads |
+| Video plays in view | both | `useInViewVideo` plays the How It Works clip while its section is on screen and pauses it off-screen; it replaced a scroll-scrub that looked frozen whenever the reader stopped scrolling |
 
 Two traps worth remembering if you add more: animating `transform` on anything
 carrying a Tailwind `translate-*`/`-translate-*` utility silently overwrites its
@@ -188,6 +188,27 @@ the platforms fetch the image from their own servers, so a relative path
 resolves to nothing. If the site moves to a custom domain, update those two
 tags, `og:url` and the canonical link.
 
+## Image resolution
+
+Every image is stored at **2x the largest CSS box it is drawn in**, which is
+what a Retina screen asks for. `scripts/optimize-assets.py` derives the cap
+from the box rather than taking a pixel number, so the arithmetic cannot
+drift, and it prints a warning when a source is too small to reach 2x.
+
+Two traps worth knowing, both of which bit this project:
+
+- The script regenerates each `.webp` from the `.png` beside it. If that PNG
+  is a low-resolution export, a high-resolution version pulled from Figma gets
+  silently overwritten the next time the script runs. The sources in
+  `src/assets/images/` are now the full-resolution Figma exports for exactly
+  this reason.
+- A single square ceiling is wrong for portrait images: the long side hits it
+  first and pins the short side far below what it needs. The cap is applied per
+  axis.
+
+`object-cover` backgrounds are passed through at source size, because which
+axis binds depends on the source's aspect ratio, not the box.
+
 ## Performance
 
 Measured on the deployed site, desktop, before and after:
@@ -270,8 +291,6 @@ is the chosen fallback.
 These look like slips in the Figma file. They are reproduced exactly rather
 than silently corrected — change them here when you decide:
 
-- The nav bar reads **"Medairbnb"** while the footer and all body copy read
-  **"Medcor"**. See `src/components/NavBar.jsx`.
 - The Medicines panel's button says "Find a specialist" and the Lab Scans
   panel's says "Find a hospital bed". See `src/data/solutionCategories.js`.
 - The last card in the Why Medcor grid repeats "Book appointments easily" and
