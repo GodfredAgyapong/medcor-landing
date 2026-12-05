@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import MobileAppPill from './MobileAppPill'
 import closeIcon from '../assets/icons/close.svg'
+import { SECTIONS } from '../data/links'
 
 const LINKS = [
-  { label: 'Services', href: '#services', active: true },
-  { label: 'How it Works', href: '#how-it-works' },
-  { label: 'Campaigns', href: '#campaigns' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Services', href: SECTIONS.services, active: true },
+  { label: 'How it Works', href: SECTIONS.howItWorks },
+  { label: 'Campaigns', href: SECTIONS.campaigns },
+  { label: 'FAQ', href: SECTIONS.faq },
 ]
 
 export default function MobileNav() {
@@ -32,7 +33,7 @@ export default function MobileNav() {
   return (
     <>
       <header className="flex h-16 w-full items-center justify-between bg-brand-500 py-2.5 pr-3 pl-6">
-        <a href="#top" className="font-display text-[20px] leading-[23.333px] whitespace-nowrap text-brand-50">
+        <a href={SECTIONS.top} className="font-display text-[20px] leading-[23.333px] whitespace-nowrap text-brand-50">
           Medcor
         </a>
         <button

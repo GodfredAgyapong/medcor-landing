@@ -43,7 +43,7 @@ const LINK_GROUPS = [
     title: 'Legal',
     links: [
       { label: 'Privacy Policy', href: linkOr(LINKS.privacy) },
-      { label: 'Terms of Sevice', href: linkOr(LINKS.terms) },
+      { label: 'Terms of Service', href: linkOr(LINKS.terms) },
       { label: 'Data Protection', href: linkOr(LINKS.dataProtection) },
     ],
   },

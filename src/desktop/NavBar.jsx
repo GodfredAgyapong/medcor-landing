@@ -1,17 +1,29 @@
 import AppDownloadPill from './AppDownloadPill'
+import { SECTIONS } from '../data/links'
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#services', active: true },
-  { label: 'How it Works', href: '#how-it-works' },
-  { label: 'Campaigns', href: '#campaigns' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Services', href: SECTIONS.services, active: true },
+  { label: 'How it Works', href: SECTIONS.howItWorks },
+  { label: 'Campaigns', href: SECTIONS.campaigns },
+  { label: 'FAQ', href: SECTIONS.faq },
 ]
 
-export default function NavBar() {
+/**
+ * `solid` draws the bar on its own green background, in the flow of the
+ * page. That is how the legal pages use it; the landing page leaves it
+ * floating over the hero.
+ */
+export default function NavBar({ solid = false }) {
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header
+      className={
+        solid
+          ? 'relative z-50 w-full bg-brand-500'
+          : 'absolute inset-x-0 top-0 z-50'
+      }
+    >
       <nav className="container-page flex h-20 items-center justify-between">
-        <a href="#top" className="font-display text-[24px] leading-7 text-brand-50">
+        <a href={SECTIONS.top} className="font-display text-[24px] leading-7 text-brand-50">
           Medcor
         </a>
 

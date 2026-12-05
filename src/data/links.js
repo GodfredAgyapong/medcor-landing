@@ -24,22 +24,28 @@ export const LINKS = {
   x: '',
   linkedin: '',
 
-  // TODO: legal pages.
-  privacy: '',
-  terms: '',
-  dataProtection: '',
+  // The legal pages, served by the in-app router.
+  privacy: '/privacy',
+  terms: '/terms',
+  dataProtection: '/data-protection',
 }
 
 /** Where unresolved links go, so nothing is a dead end. */
-export const WAITLIST_ANCHOR = '#waitlist'
+export const WAITLIST_ANCHOR = '/#waitlist'
 
 /** In-page section ids, used by the nav and the footer. */
+/**
+ * In-page section ids, used by the nav and the footer.
+ *
+ * They carry a leading "/" so they also work from a legal page: the router
+ * takes the reader back to the landing page and then to the section.
+ */
 export const SECTIONS = {
-  top: '#top',
-  services: '#services',
-  howItWorks: '#how-it-works',
-  campaigns: '#campaigns',
-  faq: '#faq',
+  top: '/#top',
+  services: '/#services',
+  howItWorks: '/#how-it-works',
+  campaigns: '/#campaigns',
+  faq: '/#faq',
   waitlist: WAITLIST_ANCHOR,
 }
 

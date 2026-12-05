@@ -43,9 +43,32 @@ export default function Hero() {
             <AppDownloadPill />
             <Action
               href={linkOr(LINKS.waitlist)}
-              className="flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:bg-brand-50 hover:text-brand-900"
+              className="group flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
             >
               Join Waitlist
+              {/*
+                On hover the button stays outlined and an arrow slides out
+                instead of the pill filling. The 0fr/1fr grid animates the
+                width without having to measure the arrow.
+              */}
+              <span className="grid grid-cols-[0fr] duration-300 ease-out group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] motion-safe:transition-[grid-template-columns]">
+                <span className="overflow-hidden">
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                    className="ml-1.5 block size-4 shrink-0"
+                  >
+                    <path
+                      d="M2.5 8h11m0 0L9 3.5M13.5 8 9 12.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </span>
             </Action>
           </div>
         </div>

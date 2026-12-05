@@ -40,7 +40,7 @@ export const SOLUTION_CATEGORIES = [
       'Enjoy fast, reliable doorstep delivery',
     ],
     cta: 'Find a specialist',
-    media: '/videos/bed-animation.mp4',
+    media: '/videos/medicine-animation.mp4',
   },
   {
     id: 'labs',
@@ -53,7 +53,7 @@ export const SOLUTION_CATEGORIES = [
       'Track your bookings from confirmation to completion',
     ],
     cta: 'Find a hospital bed',
-    media: '/videos/bed-animation.mp4',
+    media: '/videos/lab-animation.mp4',
   },
   {
     id: 'transport',
@@ -66,7 +66,7 @@ export const SOLUTION_CATEGORIES = [
       'Book your ride or call for help in one tap',
     ],
     cta: 'Book a ride',
-    media: '/videos/bed-animation.mp4',
+    media: '/videos/transport-animation.mp4',
   },
   {
     id: 'homecare',
@@ -79,6 +79,6 @@ export const SOLUTION_CATEGORIES = [
       'Book a home visit or speak with a nurse in one tap',
     ],
     cta: 'Request a home visit',
-    media: '/videos/bed-animation.mp4',
+    media: '/videos/homecare-animation.mp4',
   },
 ]

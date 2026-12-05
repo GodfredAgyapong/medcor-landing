@@ -45,7 +45,7 @@ const LINK_GROUPS = [
     width: 'w-[121px]',
     links: [
       { label: 'Privacy Policy', href: linkOr(LINKS.privacy) },
-      { label: 'Terms of Sevice', href: linkOr(LINKS.terms) },
+      { label: 'Terms of Service', href: linkOr(LINKS.terms) },
       { label: 'Data Protection', href: linkOr(LINKS.dataProtection) },
     ],
   },
