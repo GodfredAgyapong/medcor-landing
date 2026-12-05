@@ -7,6 +7,14 @@ and mobile
 
 Vite + React + Tailwind CSS v4.
 
+Repository: https://github.com/GodfredAgyapong/medcor-landing
+Live: https://medcor-landing-phi.vercel.app
+
+(The team-scoped `…-godfred-agyapong-dankwahs-projects.vercel.app` alias sits
+behind Vercel's SSO login; the URL above is the public one.)
+
+Vercel builds `main` on every push, so pushing is deploying.
+
 ```powershell
 npm run dev
 ```
@@ -68,6 +76,10 @@ Differences from desktop, all taken from the mobile design rather than invented:
   the copy.
 - The footer links are a 2x2 grid, and the mobile design lists different
   labels — "For Teams" with Accreditation, and "About Medairbnb".
+- The footer wordmark shows in **full**, by request. The design clips it to a
+  38px strip; here it is capped at the design's 93.37px and shrinks on narrower
+  phones so it always fits between the gutters. This makes the mobile footer
+  643px rather than the design's 588px.
 
 Phones are not all 390px wide, so blocks the design pins to a fixed size are
 expressed relative to the 24px gutter instead: the hero mockup, the partner
