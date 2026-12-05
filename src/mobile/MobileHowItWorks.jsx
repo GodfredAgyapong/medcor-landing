@@ -7,6 +7,7 @@ import step3Icon from '../assets/icons/steps/step-3.webp'
 import step4Icon from '../assets/icons/steps/step-4.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import { useWaitlist } from '../shared/waitlist'
 import Reveal from '../shared/Reveal'
 import useInViewVideo from '../hooks/useInViewVideo'
 
@@ -39,6 +40,7 @@ const STEPS = [
 ]
 
 export default function MobileHowItWorks() {
+  const { open: openWaitlist } = useWaitlist()
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
   const [sectionRef, videoRef, shouldLoad] = useInViewVideo()
@@ -147,7 +149,7 @@ export default function MobileHowItWorks() {
           Coming Soon
         </Action>
         <Action
-          href={linkOr(LINKS.waitlist)}
+          onClick={openWaitlist}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900"
         >
           Join the waitlist

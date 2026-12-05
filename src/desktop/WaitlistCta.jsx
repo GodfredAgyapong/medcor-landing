@@ -1,10 +1,11 @@
 import AppDownloadPill from './AppDownloadPill'
 import background from '../assets/images/waitlist-background.webp'
 import Action from '../shared/Action'
-import { LINKS, linkOr } from '../data/links'
+import { useWaitlist } from '../shared/waitlist'
 import Reveal from '../shared/Reveal'
 
 export default function WaitlistCta() {
+  const { open: openWaitlist } = useWaitlist()
   return (
     <section id="waitlist" className="relative h-[774px] w-full overflow-hidden bg-white">
       {/* The photo is a 2126x1393 plate anchored at (-3, -206) in the design. */}
@@ -29,7 +30,7 @@ export default function WaitlistCta() {
         <div className="absolute top-[491px] left-[100px] flex items-center gap-[13px]">
           <AppDownloadPill variant="green" />
           <Action
-            href={linkOr(LINKS.waitlist)}
+            onClick={openWaitlist}
             className="flex h-10 items-center justify-center rounded-full border border-brand-50 bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 hover:opacity-90"
           >
             Join Waitlist

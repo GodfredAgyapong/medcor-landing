@@ -1,18 +1,11 @@
 import { useState } from 'react'
 import receptionist from '../assets/images/receptionist.webp'
 import squiggleArrow from '../assets/icons/squiggle-arrow.svg'
-import caretIcon from '../assets/icons/faq-caret.svg'
 import Action from '../shared/Action'
 import { LINKS, telHref } from '../data/links'
 import Reveal from '../shared/Reveal'
-
-/** No answer copy exists in the Figma file yet; fill `answer` to make a row expandable. */
-const QUESTIONS = [
-  { id: 'free', question: 'Is Medcor free to use ?', answer: null },
-  { id: 'hospitals', question: 'Which hospitals are on Medcor?', answer: null },
-  { id: 'privacy', question: 'Is my health information safe?', answer: null },
-  { id: 'account', question: 'Do I need an account to access  Medcor’s services?', answer: null },
-]
+import FaqRow from '../shared/FaqRow'
+import { FAQ_ITEMS } from '../data/faq'
 
 export default function MobileFaq() {
   const [openId, setOpenId] = useState(null)
@@ -30,40 +23,15 @@ export default function MobileFaq() {
       </Reveal>
 
       <ul className="mt-8 flex w-full flex-col gap-3">
-        {QUESTIONS.map((item) => {
-          const expandable = Boolean(item.answer)
-          const isOpen = openId === item.id
-          return (
-            <li key={item.id} className="w-full rounded-[32px] ring-1 ring-grey-100 ring-inset">
-              <button
-                type="button"
-                onClick={expandable ? () => setOpenId(isOpen ? null : item.id) : undefined}
-                aria-expanded={expandable ? isOpen : undefined}
-                disabled={!expandable}
-                className="flex w-full items-center justify-between gap-3 p-4 text-left disabled:cursor-default"
-              >
-                <span className="text-[16px] leading-6 font-normal text-ink-500">
-                  {item.question}
-                </span>
-                <img loading="lazy" decoding="async"
-                  src={caretIcon}
-                  alt=""
-                  aria-hidden="true"
-                  width="24"
-                  height="24"
-                  className={`block size-6 shrink-0 transition-transform duration-200 ${
-                    isOpen && expandable ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {expandable && isOpen ? (
-                <div className="px-4 pb-4 text-[16px] leading-6 font-normal text-grey-900">
-                  {item.answer}
-                </div>
-              ) : null}
-            </li>
-          )
-        })}
+        {FAQ_ITEMS.map((item) => (
+          <FaqRow
+            key={item.id}
+            item={item}
+            isOpen={openId === item.id}
+            onToggle={() => setOpenId(openId === item.id ? null : item.id)}
+            gap="gap-3"
+          />
+        ))}
       </ul>
 
       {/* Concierge prompt */}

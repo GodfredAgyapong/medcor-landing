@@ -1,59 +1,11 @@
 import { useState } from 'react'
 import receptionist from '../assets/images/receptionist.webp'
 import squiggleArrow from '../assets/icons/squiggle-arrow.svg'
-import caretIcon from '../assets/icons/faq-caret.svg'
 import Action from '../shared/Action'
 import { LINKS, telHref } from '../data/links'
 import Reveal from '../shared/Reveal'
-
-/**
- * The Figma file only specifies the collapsed rows — no answer copy exists for
- * any question yet. Fill `answer` in here and the row becomes expandable; a
- * row with a null answer renders exactly as designed, as a static row.
- */
-const QUESTIONS = [
-  { id: 'free', question: 'Is Medcor free to use ?', answer: null },
-  { id: 'hospitals', question: 'Which hospitals are on Medcor?', answer: null },
-  { id: 'privacy', question: 'Is my health information safe?', answer: null },
-  { id: 'account', question: 'Do I need an account to access  Medcor’s services?', answer: null },
-]
-
-function FaqRow({ item, isOpen, onToggle }) {
-  const expandable = Boolean(item.answer)
-
-  return (
-    <li className="w-full rounded-[32px] ring-1 ring-grey-100 ring-inset">
-      <button
-        type="button"
-        onClick={expandable ? onToggle : undefined}
-        aria-expanded={expandable ? isOpen : undefined}
-        aria-controls={expandable ? `faq-answer-${item.id}` : undefined}
-        disabled={!expandable}
-        className="flex w-full items-center justify-between gap-4 p-4 text-left disabled:cursor-default"
-      >
-        <span className="text-[16px] leading-6 font-normal text-ink-500">{item.question}</span>
-        <img loading="lazy" decoding="async"
-          src={caretIcon}
-          alt=""
-          aria-hidden="true"
-          width="24"
-          height="24"
-          className={`block size-6 shrink-0 transition-transform duration-200 ${
-            isOpen && expandable ? 'rotate-180' : ''
-          }`}
-        />
-      </button>
-      {expandable && isOpen ? (
-        <div
-          id={`faq-answer-${item.id}`}
-          className="px-4 pb-4 text-[16px] leading-6 font-normal text-grey-900"
-        >
-          {item.answer}
-        </div>
-      ) : null}
-    </li>
-  )
-}
+import FaqRow from '../shared/FaqRow'
+import { FAQ_ITEMS } from '../data/faq'
 
 export default function FaqSection() {
   const [openId, setOpenId] = useState(null)
@@ -106,7 +58,7 @@ export default function FaqSection() {
 
         {/* Questions */}
         <ul className="absolute top-[98px] left-[709px] flex w-[629px] flex-col gap-8 pb-2.5">
-          {QUESTIONS.map((item) => (
+          {FAQ_ITEMS.map((item) => (
             <FaqRow
               key={item.id}
               item={item}

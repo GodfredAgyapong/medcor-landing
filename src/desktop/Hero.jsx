@@ -1,9 +1,10 @@
 import AppDownloadPill from './AppDownloadPill'
 import heroMockup from '../assets/images/hero-app-mockup.webp'
 import Action from '../shared/Action'
-import { LINKS, linkOr } from '../data/links'
+import { useWaitlist } from '../shared/waitlist'
 
 export default function Hero() {
+  const { open: openWaitlist } = useWaitlist()
   return (
     <section id="top" className="relative h-[667px] w-full overflow-hidden bg-brand-500">
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
@@ -42,7 +43,7 @@ export default function Hero() {
           <div className="hero-rise flex items-center gap-[13px]" style={{ animationDelay: '320ms' }}>
             <AppDownloadPill />
             <Action
-              href={linkOr(LINKS.waitlist)}
+              onClick={openWaitlist}
               className="group flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
             >
               Join Waitlist

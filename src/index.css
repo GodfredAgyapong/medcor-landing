@@ -213,6 +213,32 @@
     }
   }
 
+  /* Waitlist dialog: the scrim fades, the panel comes up under it. */
+  .dialog-scrim {
+    animation: dialog-scrim 0.25s ease-out both;
+  }
+  @keyframes dialog-scrim {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .dialog-panel {
+    animation: dialog-panel 0.32s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+  @keyframes dialog-panel {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /*
     Why Medcor: the screenshot eases up inside its rounded window. Uses the
     standalone `scale` property, which composes with the Tailwind `translate`

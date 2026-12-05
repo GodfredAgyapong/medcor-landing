@@ -12,6 +12,16 @@
     <meta name="theme-color" content="#285430" />
 
     <!--
+      Favicon set, cut from the Medcor mark in src/assets/logos. The .ico
+      carries 16/32/48 for browser tabs; apple-touch-icon is full-bleed
+      green because iOS composites a transparent icon onto black.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!--
       Link preview card. og:image must be an absolute URL - Slack, WhatsApp,
       X, LinkedIn and iMessage all fetch it from their own servers, so a
       relative path resolves to nothing. Regenerate the image with

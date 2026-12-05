@@ -3,9 +3,11 @@ import googlePlayIconLight from '../assets/icons/google-play-light.svg'
 import photo from '../assets/images/waitlist-background.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import { useWaitlist } from '../shared/waitlist'
 import Reveal from '../shared/Reveal'
 
 export default function MobileAppPromo() {
+  const { open: openWaitlist } = useWaitlist()
   return (
     <section id="waitlist" className="relative flex w-full flex-col items-start overflow-hidden">
       {/* The photo doubles as the section's soft green backdrop. */}
@@ -48,7 +50,7 @@ export default function MobileAppPromo() {
             </span>
           </Action>
           <Action
-            href={linkOr(LINKS.waitlist)}
+            onClick={openWaitlist}
             className="flex h-12 items-center justify-center rounded-full border border-brand-50 bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900"
           >
             Join Waitlist
