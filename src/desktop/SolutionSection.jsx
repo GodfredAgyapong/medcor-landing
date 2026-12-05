@@ -37,7 +37,7 @@ function CategoryPanel({ category }) {
       role="tabpanel"
       id={`solution-panel-${category.id}`}
       aria-labelledby={`solution-tab-${category.id}`}
-      className="relative h-[729px] w-[1228px] overflow-hidden rounded-[32px] bg-white"
+      className="relative h-[660px] w-[1150px] overflow-hidden rounded-[32px] bg-white"
     >
       <div className="absolute top-1/2 left-14 flex w-[528px] -translate-y-1/2 flex-col gap-8">
         <div key={category.id} className="panel-swap flex w-full flex-col gap-8">
@@ -73,8 +73,13 @@ function CategoryPanel({ category }) {
         </div>
       </div>
 
-      {/* Media slot — 518x518 at (635, 105) in the design */}
-      <div className="absolute top-[105px] left-[635px] size-[518px]">
+      {/*
+        Media slot. The panel is a little smaller than the 1228x729 in the
+        design, so this is sized and placed to keep the same proportions: 75px
+        from the right edge and vertically centred, clear of the 528px copy
+        column that ends at x=584.
+      */}
+      <div className="absolute top-[95px] left-[605px] size-[470px]">
         {category.media ? (
           <LazyVideo
             key={category.media}

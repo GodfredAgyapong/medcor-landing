@@ -135,16 +135,16 @@ export default function HowItWorks() {
 
           <div className="flex items-center gap-4">
             <Action
-              href={linkOr(LINKS.webApp)}
+              href={linkOr(LINKS.appStore)}
               className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
             >
-              Try it on Web
+              Coming Soon
             </Action>
             <Action
-              href={linkOr(LINKS.appStore)}
+              href={linkOr(LINKS.waitlist)}
               className="flex h-10 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 hover:opacity-90"
             >
-              Coming Soon
+              Join the waitlist
             </Action>
           </div>
         </div>
