@@ -9,6 +9,8 @@ export default function Hero() {
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
         {/* Product mockup */}
         <img
+          fetchPriority="high"
+          decoding="async"
           src={heroMockup}
           alt="The Medcor web app and mobile app side by side"
           className="hero-fade pointer-events-none absolute top-[calc(50%-3px)] left-[629px] h-[399px] w-[754px] -translate-y-1/2 object-cover"

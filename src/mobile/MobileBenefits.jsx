@@ -82,7 +82,7 @@ export default function MobileBenefits() {
             style={{ height }}
           >
             {image ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={image.src}
                 alt=""
                 aria-hidden="true"

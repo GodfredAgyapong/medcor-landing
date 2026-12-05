@@ -30,7 +30,7 @@ function LogoRow({ ariaHidden = false }) {
     >
       {LOGOS.map(({ src, alt, width, height }, index) => (
         <li key={`${alt}-${index}`} className="shrink-0">
-          <img
+          <img loading="lazy" decoding="async"
             src={src}
             alt={ariaHidden ? '' : alt}
             width={width}

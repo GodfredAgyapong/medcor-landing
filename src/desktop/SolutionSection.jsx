@@ -5,6 +5,7 @@ import checkBadge from '../assets/icons/check-badge.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
 import Reveal from '../shared/Reveal'
+import LazyVideo from '../shared/LazyVideo'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -49,7 +50,7 @@ function CategoryPanel({ category }) {
           <ul className="flex w-[528px] flex-col gap-2.5 py-2.5">
             {category.benefits.map((benefit) => (
               <li key={benefit} className="flex items-center gap-[7px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={checkBadge}
                   alt=""
                   aria-hidden="true"
@@ -75,13 +76,11 @@ function CategoryPanel({ category }) {
       {/* Media slot — 518x518 at (635, 105) in the design */}
       <div className="absolute top-[105px] left-[635px] size-[518px]">
         {category.media ? (
-          <video
+          <LazyVideo
             key={category.media}
             src={category.media}
             autoPlay
             loop
-            muted
-            playsInline
             className="size-full object-contain"
           />
         ) : null}
@@ -96,7 +95,7 @@ export default function SolutionSection() {
 
   return (
     <section id="services" className="relative w-full overflow-hidden">
-      <img
+      <img loading="lazy" decoding="async"
         src={solutionBackground}
         alt=""
         aria-hidden="true"

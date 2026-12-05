@@ -166,6 +166,62 @@ python scripts/optimize-assets.py
 It only adds files. The original PNGs are still on disk, unreferenced by the
 build — delete them whenever you are happy with the result.
 
+## Performance
+
+Measured on the deployed site, desktop, before and after:
+
+| | Before | After |
+|---|---|---|
+| Transfer before scrolling | 5064 KB | ~130 KB |
+| JS (gzip) | 115 KB | 83 KB |
+| CSS (gzip) | 13.4 KB | 6.9 KB |
+| Video fetched on load | 3344 KB | 0 KB |
+
+What changed:
+
+- **Videos load on approach.** Both clips sat below the fold but downloaded
+  eagerly — 3.3 MB before a visitor scrolled anywhere. `LazyVideo` and
+  `useScrubbedVideo` now withhold `src` until the element is within 500px of
+  the viewport.
+- **Images load lazily**, except the hero mockup, which is the LCP element and
+  is marked `fetchPriority="high"`.
+- **Four images were 4-7x oversampled.** Figma exports at 4096px wide whatever
+  the frame size, so `prices-upfront` was shipping 4096px wide for a 550px box.
+  `scripts/optimize-assets.py` now caps every image at 2x its largest rendered
+  box: 865 KB -> 264 KB across the four.
+- **Assets are no longer inlined into the bundle.** Vite inlines anything under
+  4 kB as a data URI, which had buried ~35 kB of icons and small WebPs in the
+  main chunk and the stylesheet, on the critical path. `assetsInlineLimit: 0`
+  makes them separate files that load lazily and cache on their own.
+- **Fonts trimmed from 12 faces to 5.** Only Inter 400/500, Geist 500,
+  Newsreader 400 and Finger Paint are used anywhere; the request asked for
+  every weight of each family.
+- **A 5.4 MB EPS was being deployed.** `public/Vectors/` held unused source art,
+  which Vite copies verbatim into the build. Moved to `design-source/`.
+- **`vercel.json`** sets a one-year immutable cache on `/videos` and `/assets`.
+
+A code-split of the desktop and mobile trees was tried and reverted: it saved
+only ~4 kB gzip because most of the bundle is shared, and cost an extra
+round-trip on the critical path.
+
+### Still to do: the videos
+
+`how-it-works-animation.mp4` is 2.6 MB for a 715x485 box and
+`specialist-animation.mp4` is 1.1 MB for 518x518. They are screen recordings at
+far more resolution and bitrate than they are shown at. `npm run
+optimize:videos` re-encodes them, capped at 2x their rendered size, audio
+stripped, `faststart` on, and a keyframe every 10 frames on the scrubbed clip
+so scroll scrubbing stays smooth. It needs ffmpeg, which is deliberately not a
+project dependency:
+
+```
+npm i -D ffmpeg-static
+npm run optimize:videos
+```
+
+Originals are moved to `public/videos/original/` rather than overwritten.
+`medicine-animation.mp4` is also still deployed but unreferenced.
+
 ## Fidelity
 
 Both layouts were verified against native-resolution renders of their Figma

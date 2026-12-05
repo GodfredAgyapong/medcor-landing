@@ -8,7 +8,7 @@ export default function WaitlistCta() {
   return (
     <section id="waitlist" className="relative h-[774px] w-full overflow-hidden bg-white">
       {/* The photo is a 2126x1393 plate anchored at (-3, -206) in the design. */}
-      <img
+      <img loading="lazy" decoding="async"
         src={background}
         alt=""
         aria-hidden="true"

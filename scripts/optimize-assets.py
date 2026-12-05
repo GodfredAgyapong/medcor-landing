@@ -31,21 +31,25 @@ ICONS = [
     ("src/assets/images/receptionist.png", 152, 88),
 ]
 
-# (path relative to project root, quality)
+# (path relative to project root, quality, longest edge in px)
+#
+# The cap is 2x the largest box the image is ever drawn in, across both
+# layouts. Figma exports at 4096px wide regardless, which was shipping some of
+# these at 4-7x their rendered size.
 IMAGES = [
-    ("src/assets/images/waitlist-background.png", 80),
-    ("src/assets/images/benefits/open-beds.png", 85),
-    ("src/assets/images/benefits/prices-upfront.png", 85),
-    ("src/assets/images/benefits/order-medicines.png", 85),
-    ("src/assets/images/benefits/book-a-bed.png", 85),
-    ("src/assets/images/family-care.png", 82),
-    ("src/assets/images/hero-app-mockup.png", 88),
-    ("src/assets/images/problem-no-bed-visibility.png", 82),
-    ("src/assets/images/problem-endless-calls.png", 82),
-    ("src/assets/images/problem-long-waits.png", 82),
-    ("src/assets/images/problem-care-for-parents.png", 82),
-    ("src/assets/images/solution-background.png", 85),
-    ("src/assets/images/how-it-works-background.png", 85),
+    ("src/assets/images/waitlist-background.png", 80, 4096),
+    ("src/assets/images/benefits/open-beds.png", 85, 2044),
+    ("src/assets/images/benefits/prices-upfront.png", 85, 1100),
+    ("src/assets/images/benefits/order-medicines.png", 85, 1508),
+    ("src/assets/images/benefits/book-a-bed.png", 85, 1662),
+    ("src/assets/images/family-care.png", 82, 1422),
+    ("src/assets/images/hero-app-mockup.png", 88, 1508),
+    ("src/assets/images/problem-no-bed-visibility.png", 82, 1294),
+    ("src/assets/images/problem-endless-calls.png", 82, 1258),
+    ("src/assets/images/problem-long-waits.png", 82, 1252),
+    ("src/assets/images/problem-care-for-parents.png", 82, 1252),
+    ("src/assets/images/solution-background.png", 85, 2879),
+    ("src/assets/images/how-it-works-background.png", 85, 2880),
 ]
 
 
@@ -77,8 +81,8 @@ def main():
     saved = 0.0
     for rel, rendered, quality in ICONS:
         saved += encode(rel, quality, max_size=rendered * 2)
-    for rel, quality in IMAGES:
-        saved += encode(rel, quality)
+    for rel, quality, cap in IMAGES:
+        saved += encode(rel, quality, max_size=cap)
     print(f"\nTotal saved: {saved / 1024:.1f} MB (originals left in place)")
 
 

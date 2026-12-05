@@ -45,7 +45,7 @@ export default function MobileFaq() {
                 <span className="text-[16px] leading-6 font-normal text-ink-500">
                   {item.question}
                 </span>
-                <img
+                <img loading="lazy" decoding="async"
                   src={caretIcon}
                   alt=""
                   aria-hidden="true"
@@ -69,7 +69,7 @@ export default function MobileFaq() {
       {/* Concierge prompt */}
       <div className="relative mt-8 h-[264px] w-[303px]">
         <div className="absolute top-0 left-0 h-[152px] w-[148px] overflow-hidden">
-          <img
+          <img loading="lazy" decoding="async"
             src={receptionist}
             alt="A Medcor concierge at a reception desk"
             className="absolute top-[-16.11%] left-[-16.55%] h-[135.61%] w-[139.11%] max-w-none"
@@ -78,7 +78,7 @@ export default function MobileFaq() {
         <p className="absolute top-[165px] left-[9px] w-[130px] font-['Finger_Paint',cursive] text-[10px] leading-5 text-grey-900">
           Incase your questions have not been answered
         </p>
-        <img
+        <img loading="lazy" decoding="async"
           src={squiggleArrow}
           alt=""
           aria-hidden="true"

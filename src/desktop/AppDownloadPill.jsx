@@ -42,8 +42,8 @@ export default function AppDownloadPill({
       className={`flex h-10 items-center justify-center gap-2 rounded-full p-4 hover:opacity-90 ${style.shell} ${className}`}
     >
       <span className={`flex items-center gap-0.5 border-r pr-2 ${style.divider}`}>
-        <img src={style.appStore} alt="" width="24" height="24" className="block size-6" />
-        <img src={style.googlePlay} alt="" width="24" height="24" className="block size-6" />
+        <img loading="lazy" decoding="async" src={style.appStore} alt="" width="24" height="24" className="block size-6" />
+        <img loading="lazy" decoding="async" src={style.googlePlay} alt="" width="24" height="24" className="block size-6" />
       </span>
       <span
         className={`font-ui text-[14px] leading-5 font-medium whitespace-nowrap ${style.label}`}

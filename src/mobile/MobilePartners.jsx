@@ -51,7 +51,7 @@ export default function MobilePartners() {
         style={{ aspectRatio: `${BOX_W} / ${BOX_H}` }}
       >
         {LOGOS.map(({ src, alt, x, y, w, h }, index) => (
-          <img
+          <img loading="lazy" decoding="async"
             key={`${alt}-${index}`}
             src={src}
             alt={alt}

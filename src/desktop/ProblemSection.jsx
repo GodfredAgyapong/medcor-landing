@@ -44,7 +44,7 @@ function ProblemCard({ title, description, src, frame }) {
   return (
     <li className="flex w-[400px] shrink-0 flex-col gap-4">
       <div className="relative h-[374px] w-full overflow-hidden rounded-[32px] bg-white">
-        <img
+        <img loading="lazy" decoding="async"
           src={src}
           alt=""
           aria-hidden="true"

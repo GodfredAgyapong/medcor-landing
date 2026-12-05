@@ -5,6 +5,7 @@ import checkBadge from '../assets/icons/check-badge.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
 import Reveal from '../shared/Reveal'
+import LazyVideo from '../shared/LazyVideo'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -15,7 +16,7 @@ export default function MobileSolution() {
 
   return (
     <section id="services" className="relative flex w-full flex-col items-center gap-8 py-14">
-      <img
+      <img loading="lazy" decoding="async"
         src={background}
         alt=""
         aria-hidden="true"
@@ -77,13 +78,11 @@ export default function MobileSolution() {
       >
         <div className="aspect-square w-full shrink-0">
           {active.media ? (
-            <video
+            <LazyVideo
               key={active.media}
               src={active.media}
               autoPlay
               loop
-              muted
-              playsInline
               className="size-full object-cover"
             />
           ) : null}
@@ -98,7 +97,7 @@ export default function MobileSolution() {
           <ul className="flex w-full flex-col items-start gap-3">
             {active.benefits.map((benefit) => (
               <li key={benefit} className="flex w-full items-start gap-2">
-                <img
+                <img loading="lazy" decoding="async"
                   src={checkBadge}
                   alt=""
                   aria-hidden="true"

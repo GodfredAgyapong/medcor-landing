@@ -9,7 +9,7 @@ export default function MobileAppPromo() {
   return (
     <section id="waitlist" className="relative flex w-full flex-col items-start overflow-hidden">
       {/* The photo doubles as the section's soft green backdrop. */}
-      <img
+      <img loading="lazy" decoding="async"
         src={photo}
         alt=""
         aria-hidden="true"
@@ -34,8 +34,8 @@ export default function MobileAppPromo() {
             className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 p-4"
           >
             <span className="flex items-center gap-0.5 border-r border-brand-50 pr-2">
-              <img src={appStoreIconLight} alt="" width="24" height="24" className="block size-6" />
-              <img
+              <img loading="lazy" decoding="async" src={appStoreIconLight} alt="" width="24" height="24" className="block size-6" />
+              <img loading="lazy" decoding="async"
                 src={googlePlayIconLight}
                 alt=""
                 width="24"
@@ -58,7 +58,7 @@ export default function MobileAppPromo() {
 
       {/* Phone photo: a 390x440 window onto the same image. */}
       <div className="relative h-[440px] w-full shrink-0 overflow-hidden">
-        <img
+        <img loading="lazy" decoding="async"
           src={photo}
           alt="The Medcor app open on a phone"
           className="pointer-events-none absolute top-[-117.11px] left-[-346.76px] h-[791.886px] w-[1208.579px] max-w-none object-cover"

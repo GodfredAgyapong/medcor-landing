@@ -41,7 +41,7 @@ const STEPS = [
 export default function MobileHowItWorks() {
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
-  const [sectionRef, videoRef] = useScrubbedVideo()
+  const [sectionRef, videoRef, shouldLoad] = useScrubbedVideo()
 
   return (
     <section
@@ -49,7 +49,7 @@ export default function MobileHowItWorks() {
       id="how-it-works"
       className="relative flex w-full flex-col items-start gap-8 bg-white px-6 py-14"
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={background}
         alt=""
         aria-hidden="true"
@@ -72,10 +72,10 @@ export default function MobileHowItWorks() {
         {/* Playhead follows scroll — see useScrubbedVideo. */}
         <video
           ref={videoRef}
-          src="/videos/how-it-works-animation.mp4"
+          {...(shouldLoad ? { src: '/videos/how-it-works-animation.mp4' } : {})}
           muted
           playsInline
-          preload="auto"
+          preload={shouldLoad ? 'auto' : 'none'}
           className="size-full object-cover"
         />
       </div>
@@ -99,7 +99,7 @@ export default function MobileHowItWorks() {
                   className="flex w-full items-center justify-between gap-3 text-left"
                 >
                   <span className="flex min-w-px items-center gap-2">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={step.icon}
                       alt=""
                       aria-hidden="true"
@@ -111,7 +111,7 @@ export default function MobileHowItWorks() {
                       {step.title}
                     </span>
                   </span>
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={caretCircleDown}
                     alt=""
                     aria-hidden="true"

@@ -32,7 +32,7 @@ export default function MobileFamilyCare() {
       id="campaigns"
       className="flex w-full flex-col items-start gap-6 bg-white px-6 py-12"
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={familyPhoto}
         alt="Three generations of a family embracing on a sofa"
         className="h-[280px] w-full shrink-0 rounded-[24px] object-cover"
@@ -53,7 +53,7 @@ export default function MobileFamilyCare() {
         {BENEFITS.map(({ lead, rest, leading, iconTop }) => (
           <li key={lead} className="flex w-full items-start gap-[9px] overflow-hidden">
             <span className="flex shrink-0 items-center" style={{ paddingTop: iconTop }}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={benefitIcon}
                 alt=""
                 aria-hidden="true"

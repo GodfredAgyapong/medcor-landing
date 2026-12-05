@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -15,6 +15,28 @@ const prefersReducedMotion = () =>
 export default function useScrubbedVideo() {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
+
+  // Hold the download back until the section is within 500px of the viewport.
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '500px 0px' },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -76,5 +98,5 @@ export default function useScrubbedVideo() {
     }
   }, [])
 
-  return [sectionRef, videoRef]
+  return [sectionRef, videoRef, shouldLoad]
 }

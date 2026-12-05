@@ -60,7 +60,7 @@ export default function MobileNav() {
               aria-label="Close menu"
               className="block size-11"
             >
-              <img src={closeIcon} alt="" width="44" height="44" className="block size-11" />
+              <img loading="lazy" decoding="async" src={closeIcon} alt="" width="44" height="44" className="block size-11" />
             </button>
           </div>
 

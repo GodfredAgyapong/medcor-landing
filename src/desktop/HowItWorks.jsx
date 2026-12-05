@@ -53,7 +53,7 @@ function Step({ step, isOpen, onToggle }) {
           className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
         >
           <span className="flex items-center gap-2">
-            <img
+            <img loading="lazy" decoding="async"
               src={step.icon}
               alt=""
               aria-hidden="true"
@@ -65,7 +65,7 @@ function Step({ step, isOpen, onToggle }) {
               {step.title}
             </span>
           </span>
-          <img
+          <img loading="lazy" decoding="async"
             src={caretCircleDown}
             alt=""
             aria-hidden="true"
@@ -91,7 +91,7 @@ function Step({ step, isOpen, onToggle }) {
 export default function HowItWorks() {
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
-  const [sectionRef, videoRef] = useScrubbedVideo()
+  const [sectionRef, videoRef, shouldLoad] = useScrubbedVideo()
 
   return (
     <section
@@ -99,7 +99,7 @@ export default function HowItWorks() {
       id="how-it-works"
       className="relative h-[747px] w-full overflow-hidden bg-white"
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={background}
         alt=""
         aria-hidden="true"
@@ -151,10 +151,10 @@ export default function HowItWorks() {
           {/* Playhead follows scroll — see useScrubbedVideo. */}
           <video
             ref={videoRef}
-            src="/videos/how-it-works-animation.mp4"
+            {...(shouldLoad ? { src: '/videos/how-it-works-animation.mp4' } : {})}
             muted
             playsInline
-            preload="auto"
+            preload={shouldLoad ? 'auto' : 'none'}
             className="size-full object-cover"
           />
         </div>

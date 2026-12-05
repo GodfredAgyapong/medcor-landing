@@ -19,7 +19,7 @@ export default function FamilyCare() {
   return (
     <section id="campaigns" className="relative h-[667px] w-full overflow-hidden bg-white">
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
-        <img
+        <img loading="lazy" decoding="async"
           src={familyPhoto}
           alt="Three generations of a family embracing on a sofa"
           className="pointer-events-none absolute top-1/2 left-[628px] h-[475px] w-[711px] -translate-y-1/2 rounded-[36px] object-cover"
@@ -39,7 +39,7 @@ export default function FamilyCare() {
           <ul className="flex w-[416px] flex-col gap-2.5 py-2.5">
             {BENEFITS.map(({ lead, rest, leading }) => (
               <li key={lead} className="flex items-center gap-[9px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={benefitIcon}
                   alt=""
                   aria-hidden="true"

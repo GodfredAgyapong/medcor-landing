@@ -9,3 +9,9 @@ dist
 # originals out of the repo saves ~26 MB. They are re-creatable by exporting
 # from Figma again and running scripts/optimize-assets.py.
 src/assets/**/*.png
+
+# Unused source art kept out of the deploy (a 5.4 MB EPS lived in public/).
+design-source
+
+# ffmpeg backups of the original clips
+public/videos/original

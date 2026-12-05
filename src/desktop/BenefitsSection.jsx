@@ -40,7 +40,7 @@ export default function BenefitsSection() {
               description="Live bed status by ward, with the time it was updated. No more calling hospital after hospital"
             />
             <div className="bento-zoom relative h-[615px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={openBeds}
                 alt=""
                 aria-hidden="true"
@@ -52,7 +52,7 @@ export default function BenefitsSection() {
           {/* Top right */}
           <article className="col-start-2 row-start-1 flex flex-col gap-4 overflow-hidden rounded-[32px] bg-grey-100 p-8">
             <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={pricesUpfront}
                 alt=""
                 aria-hidden="true"
@@ -68,7 +68,7 @@ export default function BenefitsSection() {
           {/* Bottom right */}
           <article className="col-start-2 row-start-2 flex flex-col gap-4 overflow-hidden rounded-[32px] bg-grey-100 p-8">
             <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={bookABed}
                 alt=""
                 aria-hidden="true"
@@ -86,7 +86,7 @@ export default function BenefitsSection() {
         <div className="flex w-full items-stretch gap-[15px]">
           <article className="flex flex-1 flex-col gap-4 rounded-[32px] bg-grey-100 p-8">
             <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
-              <img
+              <img loading="lazy" decoding="async"
                 src={orderMedicines}
                 alt=""
                 aria-hidden="true"

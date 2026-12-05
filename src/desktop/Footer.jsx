@@ -69,7 +69,7 @@ export default function Footer() {
                     label={label}
                     className="flex size-8 flex-col items-center justify-center rounded-[45px] bg-neutral-30 p-2.5 hover:opacity-80"
                   >
-                    <img src={icon} alt="" width="16" height="16" className="block size-4" />
+                    <img loading="lazy" decoding="async" src={icon} alt="" width="16" height="16" className="block size-4" />
                   </Action>
                 </li>
               ))}

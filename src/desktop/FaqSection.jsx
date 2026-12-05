@@ -32,7 +32,7 @@ function FaqRow({ item, isOpen, onToggle }) {
         className="flex w-full items-center justify-between gap-4 p-4 text-left disabled:cursor-default"
       >
         <span className="text-[16px] leading-6 font-normal text-ink-500">{item.question}</span>
-        <img
+        <img loading="lazy" decoding="async"
           src={caretIcon}
           alt=""
           aria-hidden="true"
@@ -77,7 +77,7 @@ export default function FaqSection() {
 
           <div className="relative h-[264px] w-[303px]">
             <div className="absolute top-0 left-0 h-[152px] w-[148px] overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={receptionist}
                 alt="A Medcor concierge at a reception desk"
                 className="absolute top-[-16.11%] left-[-16.55%] h-[135.61%] w-[139.11%] max-w-none"
@@ -88,7 +88,7 @@ export default function FaqSection() {
               Incase your questions have not been answered
             </p>
 
-            <img
+            <img loading="lazy" decoding="async"
               src={squiggleArrow}
               alt=""
               aria-hidden="true"

@@ -40,6 +40,8 @@ export default function MobileHero() {
       </div>
 
       <img
+        fetchPriority="high"
+        decoding="async"
         src={heroMockup}
         alt="The Medcor web app and mobile app side by side"
         className="hero-fade w-[calc(100%-24px)] shrink-0 self-center object-cover"

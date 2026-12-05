@@ -62,7 +62,7 @@ export default function MobileProblem() {
           {PROBLEMS.map(({ title, description, src, frame }) => (
             <li key={title} className="flex w-[280px] shrink-0 flex-col gap-4">
               <div className="relative h-[374px] w-[280px] overflow-hidden rounded-[24px] bg-white">
-                <img
+                <img loading="lazy" decoding="async"
                   src={src}
                   alt=""
                   aria-hidden="true"
