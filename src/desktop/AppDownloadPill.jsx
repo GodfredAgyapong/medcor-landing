@@ -2,6 +2,8 @@ import appStoreIcon from '../assets/icons/app-store.svg'
 import googlePlayIcon from '../assets/icons/google-play.svg'
 import appStoreIconLight from '../assets/icons/app-store-light.svg'
 import googlePlayIconLight from '../assets/icons/google-play-light.svg'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 const VARIANTS = {
   // Light pill, dark artwork — nav bar and hero.
@@ -34,9 +36,10 @@ export default function AppDownloadPill({
   const style = VARIANTS[variant] ?? VARIANTS.light
 
   return (
-    <button
-      type="button"
-      className={`flex h-10 items-center justify-center gap-2 rounded-full p-4 transition-opacity hover:opacity-90 ${style.shell} ${className}`}
+    <Action
+      href={linkOr(LINKS.appStore)}
+      label="Get the Medcor app"
+      className={`flex h-10 items-center justify-center gap-2 rounded-full p-4 hover:opacity-90 ${style.shell} ${className}`}
     >
       <span className={`flex items-center gap-0.5 border-r pr-2 ${style.divider}`}>
         <img src={style.appStore} alt="" width="24" height="24" className="block size-6" />
@@ -47,6 +50,6 @@ export default function AppDownloadPill({
       >
         {label}
       </span>
-    </button>
+    </Action>
   )
 }

@@ -1,5 +1,7 @@
 import MobileAppPill from './MobileAppPill'
 import heroMockup from '../assets/images/hero-app-mockup.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 export default function MobileHero() {
   return (
@@ -15,12 +17,12 @@ export default function MobileHero() {
         </p>
         <div className="flex items-start gap-3 overflow-hidden">
           <MobileAppPill />
-          <button
-            type="button"
+          <Action
+            href={linkOr(LINKS.waitlist)}
             className="flex h-12 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
           >
             Join Waitlist
-          </button>
+          </Action>
         </div>
       </div>
 

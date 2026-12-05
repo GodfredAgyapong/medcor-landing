@@ -1,5 +1,7 @@
 import AppDownloadPill from './AppDownloadPill'
 import heroMockup from '../assets/images/hero-app-mockup.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 export default function Hero() {
   return (
@@ -28,12 +30,12 @@ export default function Hero() {
 
           <div className="flex items-center gap-[13px]">
             <AppDownloadPill />
-            <button
-              type="button"
-              className="flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-colors hover:bg-brand-50 hover:text-brand-900"
+            <Action
+              href={linkOr(LINKS.waitlist)}
+              className="flex h-10 items-center justify-center rounded-full border border-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:bg-brand-50 hover:text-brand-900"
             >
               Join Waitlist
-            </button>
+            </Action>
           </div>
         </div>
       </div>

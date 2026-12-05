@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { SOLUTION_CATEGORIES } from '../data/solutionCategories'
 import solutionBackground from '../assets/images/solution-background.webp'
 import checkBadge from '../assets/icons/check-badge.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -60,12 +62,12 @@ function CategoryPanel({ category, isActive }) {
           </ul>
         </div>
 
-        <button
-          type="button"
-          className="flex h-10 w-fit items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-opacity hover:opacity-90"
+        <Action
+          href={linkOr(LINKS.webApp)}
+          className="flex h-10 w-fit items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
         >
           {category.cta}
-        </button>
+        </Action>
       </div>
 
       {/* Media slot — 518x518 at (635, 105) in the design */}

@@ -1,20 +1,52 @@
 import instagramIcon from '../assets/icons/social/instagram.svg'
 import twitterIcon from '../assets/icons/social/twitter.svg'
 import linkedinIcon from '../assets/icons/social/linkedin.svg'
+import Action from '../shared/Action'
+import { LINKS, SECTIONS, linkOr, telHref } from '../data/links'
 
 const SOCIALS = [
-  { label: 'Instagram', icon: instagramIcon },
-  { label: 'X', icon: twitterIcon },
-  { label: 'LinkedIn', icon: linkedinIcon },
-  { label: 'LinkedIn', icon: linkedinIcon },
+  { label: 'Medcor on Instagram', icon: instagramIcon, href: linkOr(LINKS.instagram) },
+  { label: 'Medcor on X', icon: twitterIcon, href: linkOr(LINKS.x) },
+  { label: 'Medcor on LinkedIn', icon: linkedinIcon, href: linkOr(LINKS.linkedin) },
+  { label: 'Medcor on LinkedIn', icon: linkedinIcon, href: linkOr(LINKS.linkedin) },
 ]
 
 // The mobile design lists different links from the desktop one.
+const app = linkOr(LINKS.webApp)
+
 const LINK_GROUPS = [
-  { title: 'Local', links: ['Find hospitals', 'Emergency Beds', 'Pharmacies'] },
-  { title: 'For Teams', links: ['Browse Specialties', 'Accreditation', 'AMTC Concierge'] },
-  { title: 'Company', links: ['About Medairbnb', 'For Hospitals', 'Contact Us'] },
-  { title: 'Legal', links: ['Privacy Policy', 'Terms of Sevice', 'Data Protection'] },
+  {
+    title: 'Local',
+    links: [
+      { label: 'Find hospitals', href: app },
+      { label: 'Emergency Beds', href: app },
+      { label: 'Pharmacies', href: app },
+    ],
+  },
+  {
+    title: 'For Teams',
+    links: [
+      { label: 'Browse Specialties', href: app },
+      { label: 'Accreditation', href: linkOr(LINKS.waitlist) },
+      { label: 'AMTC Concierge', href: SECTIONS.faq },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Medairbnb', href: SECTIONS.services },
+      { label: 'For Hospitals', href: linkOr(LINKS.waitlist) },
+      { label: 'Contact Us', href: telHref(LINKS.phone) },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: linkOr(LINKS.privacy) },
+      { label: 'Terms of Sevice', href: linkOr(LINKS.terms) },
+      { label: 'Data Protection', href: linkOr(LINKS.dataProtection) },
+    ],
+  },
 ]
 
 export default function MobileFooter() {
@@ -23,15 +55,15 @@ export default function MobileFooter() {
       <div className="flex w-[208px] flex-col items-start gap-[18px]">
         <p className="font-display text-[24px] leading-7 whitespace-nowrap text-brand-50">Medcor</p>
         <ul className="flex w-full items-center gap-3">
-          {SOCIALS.map(({ label, icon }, index) => (
+          {SOCIALS.map(({ label, icon, href }, index) => (
             <li key={`${label}-${index}`}>
-              <a
-                href="#"
-                aria-label={label}
+              <Action
+                href={href}
+                label={label}
                 className="flex size-8 flex-col items-center justify-center rounded-[45px] bg-neutral-30 p-2.5"
               >
                 <img src={icon} alt="" width="16" height="16" className="block size-4" />
-              </a>
+              </Action>
             </li>
           ))}
         </ul>
@@ -43,14 +75,14 @@ export default function MobileFooter() {
         {LINK_GROUPS.map(({ title, links }) => (
           <div key={title} className="flex max-w-[163px] flex-col items-start gap-2">
             <p className="w-full text-[16px] leading-6 font-medium text-brand-50">{title}</p>
-            {links.map((link) => (
-              <a
-                key={link}
-                href="#"
+            {links.map(({ label, href }) => (
+              <Action
+                key={label}
+                href={href}
                 className="flex h-8 w-full flex-col items-start justify-center text-[14px] leading-5 font-normal text-brand-100"
               >
-                {link}
-              </a>
+                {label}
+              </Action>
             ))}
           </div>
         ))}

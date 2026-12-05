@@ -1,5 +1,7 @@
 import familyPhoto from '../assets/images/family-care.webp'
 import benefitIcon from '../assets/icons/benefit-dot.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr, telHref } from '../data/links'
 
 // `leading` differs per row in the design: 26 / 24 / 26.
 const BENEFITS = [
@@ -56,18 +58,18 @@ export default function FamilyCare() {
           </ul>
 
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-opacity hover:opacity-90"
+            <Action
+              href={linkOr(LINKS.webApp)}
+              className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
             >
               Request Booking
-            </button>
-            <button
-              type="button"
-              className="flex h-10 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 transition-opacity hover:opacity-90"
+            </Action>
+            <Action
+              href={telHref(LINKS.phone)}
+              className="flex h-10 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 hover:opacity-90"
             >
               Call Us
-            </button>
+            </Action>
           </div>
         </div>
       </div>

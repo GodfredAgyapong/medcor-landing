@@ -5,6 +5,8 @@ import step1Icon from '../assets/icons/steps/step-1.webp'
 import step2Icon from '../assets/icons/steps/step-2.webp'
 import step3Icon from '../assets/icons/steps/step-3.webp'
 import step4Icon from '../assets/icons/steps/step-4.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 const STEPS = [
   {
@@ -122,18 +124,18 @@ export default function HowItWorks() {
           </ul>
 
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-opacity hover:opacity-90"
+            <Action
+              href={linkOr(LINKS.webApp)}
+              className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
             >
               Try it on Web
-            </button>
-            <button
-              type="button"
-              className="flex h-10 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 transition-opacity hover:opacity-90"
+            </Action>
+            <Action
+              href={linkOr(LINKS.appStore)}
+              className="flex h-10 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900 hover:opacity-90"
             >
               Coming Soon
-            </button>
+            </Action>
           </div>
         </div>
 

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { SOLUTION_CATEGORIES } from '../data/solutionCategories'
 import background from '../assets/images/solution-background-mobile.webp'
 import checkBadge from '../assets/icons/check-badge.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -110,12 +112,12 @@ export default function MobileSolution() {
             ))}
           </ul>
 
-          <button
-            type="button"
+          <Action
+            href={linkOr(LINKS.webApp)}
             className="flex h-12 w-full items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
           >
             {active.cta}
-          </button>
+          </Action>
         </div>
       </div>
     </section>

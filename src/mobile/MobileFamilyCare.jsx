@@ -1,5 +1,7 @@
 import familyPhoto from '../assets/images/family-care.webp'
 import benefitIcon from '../assets/icons/benefit-dot.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr, telHref } from '../data/links'
 
 // `leading` and the icon's top nudge differ per row in the design.
 const BENEFITS = [
@@ -69,18 +71,18 @@ export default function MobileFamilyCare() {
       </ul>
 
       <div className="flex w-full items-start gap-3">
-        <button
-          type="button"
+        <Action
+          href={linkOr(LINKS.webApp)}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
         >
           Request Booking
-        </button>
-        <button
-          type="button"
+        </Action>
+        <Action
+          href={telHref(LINKS.phone)}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900"
         >
           Call Us
-        </button>
+        </Action>
       </div>
     </section>
   )

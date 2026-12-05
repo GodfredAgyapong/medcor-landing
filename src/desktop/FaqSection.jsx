@@ -2,6 +2,8 @@ import { useState } from 'react'
 import receptionist from '../assets/images/receptionist.webp'
 import squiggleArrow from '../assets/icons/squiggle-arrow.svg'
 import caretIcon from '../assets/icons/faq-caret.svg'
+import Action from '../shared/Action'
+import { LINKS, telHref } from '../data/links'
 
 /**
  * The Figma file only specifies the collapsed rows — no answer copy exists for
@@ -92,12 +94,12 @@ export default function FaqSection() {
               className="absolute top-[122px] left-[148px] h-[99px] w-[113px] rotate-90"
             />
 
-            <button
-              type="button"
-              className="absolute top-[224px] left-[202px] flex h-10 w-[101px] items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 transition-opacity hover:opacity-90"
+            <Action
+              href={telHref(LINKS.phone)}
+              className="absolute top-[224px] left-[202px] flex h-10 w-[101px] items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
             >
               Call Us
-            </button>
+            </Action>
           </div>
         </div>
 

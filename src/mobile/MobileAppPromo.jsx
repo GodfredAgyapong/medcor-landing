@@ -1,10 +1,12 @@
 import appStoreIconLight from '../assets/icons/app-store-light.svg'
 import googlePlayIconLight from '../assets/icons/google-play-light.svg'
 import photo from '../assets/images/waitlist-background.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 export default function MobileAppPromo() {
   return (
-    <section className="relative flex w-full flex-col items-start overflow-hidden">
+    <section id="waitlist" className="relative flex w-full flex-col items-start overflow-hidden">
       {/* The photo doubles as the section's soft green backdrop. */}
       <img
         src={photo}
@@ -25,8 +27,9 @@ export default function MobileAppPromo() {
         </p>
 
         <div className="flex items-start gap-3 overflow-hidden pt-2">
-          <button
-            type="button"
+          <Action
+            href={linkOr(LINKS.appStore)}
+            label="Get the Medcor app"
             className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 p-4"
           >
             <span className="flex items-center gap-0.5 border-r border-brand-50 pr-2">
@@ -42,13 +45,13 @@ export default function MobileAppPromo() {
             <span className="font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50">
               Coming Soon
             </span>
-          </button>
-          <button
-            type="button"
+          </Action>
+          <Action
+            href={linkOr(LINKS.waitlist)}
             className="flex h-12 items-center justify-center rounded-full border border-brand-50 bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900"
           >
             Join Waitlist
-          </button>
+          </Action>
         </div>
       </div>
 

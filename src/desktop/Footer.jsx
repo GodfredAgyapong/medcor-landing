@@ -1,34 +1,53 @@
 import instagramIcon from '../assets/icons/social/instagram.svg'
 import twitterIcon from '../assets/icons/social/twitter.svg'
 import linkedinIcon from '../assets/icons/social/linkedin.svg'
+import Action from '../shared/Action'
+import { LINKS, SECTIONS, linkOr, telHref } from '../data/links'
 
 const SOCIALS = [
-  { label: 'Instagram', icon: instagramIcon, href: '#' },
-  { label: 'X', icon: twitterIcon, href: '#' },
-  { label: 'LinkedIn', icon: linkedinIcon, href: '#' },
-  { label: 'LinkedIn', icon: linkedinIcon, href: '#' },
+  { label: 'Medcor on Instagram', icon: instagramIcon, href: linkOr(LINKS.instagram) },
+  { label: 'Medcor on X', icon: twitterIcon, href: linkOr(LINKS.x) },
+  { label: 'Medcor on LinkedIn', icon: linkedinIcon, href: linkOr(LINKS.linkedin) },
+  { label: 'Medcor on LinkedIn', icon: linkedinIcon, href: linkOr(LINKS.linkedin) },
 ]
+
+const app = linkOr(LINKS.webApp)
 
 const LINK_GROUPS = [
   {
     title: 'Local',
     width: 'w-[118px]',
-    links: ['Find hospitals', 'Emergency Beds', 'Pharmacies'],
+    links: [
+      { label: 'Find hospitals', href: app },
+      { label: 'Emergency Beds', href: app },
+      { label: 'Pharmacies', href: app },
+    ],
   },
   {
     title: 'Tourism',
     width: 'w-[133px]',
-    links: ['Browse Specialties', 'AMTC Concierge'],
+    links: [
+      { label: 'Browse Specialties', href: app },
+      { label: 'AMTC Concierge', href: SECTIONS.faq },
+    ],
   },
   {
     title: 'Company',
     width: 'w-[133px]',
-    links: ['About Medcor', 'For Hospitals', 'Contact Us'],
+    links: [
+      { label: 'About Medcor', href: SECTIONS.services },
+      { label: 'For Hospitals', href: linkOr(LINKS.waitlist) },
+      { label: 'Contact Us', href: telHref(LINKS.phone) },
+    ],
   },
   {
     title: 'Legal',
     width: 'w-[121px]',
-    links: ['Privacy Policy', 'Terms of Sevice', 'Data Protection'],
+    links: [
+      { label: 'Privacy Policy', href: linkOr(LINKS.privacy) },
+      { label: 'Terms of Sevice', href: linkOr(LINKS.terms) },
+      { label: 'Data Protection', href: linkOr(LINKS.dataProtection) },
+    ],
   },
 ]
 
@@ -45,13 +64,13 @@ export default function Footer() {
             <ul className="flex w-full items-center gap-3">
               {SOCIALS.map(({ label, icon, href }, index) => (
                 <li key={`${label}-${index}`}>
-                  <a
+                  <Action
                     href={href}
-                    aria-label={label}
-                    className="flex size-8 flex-col items-center justify-center rounded-[45px] bg-neutral-30 p-2.5 transition-opacity hover:opacity-80"
+                    label={label}
+                    className="flex size-8 flex-col items-center justify-center rounded-[45px] bg-neutral-30 p-2.5 hover:opacity-80"
                   >
                     <img src={icon} alt="" width="16" height="16" className="block size-4" />
-                  </a>
+                  </Action>
                 </li>
               ))}
             </ul>
@@ -63,14 +82,14 @@ export default function Footer() {
               <div key={title} className={`flex flex-col gap-[19px] ${width}`}>
                 <p className="w-full text-[16px] leading-6 font-medium text-brand-50">{title}</p>
                 <ul className="flex w-full flex-col gap-2 text-[14px] leading-5">
-                  {links.map((link) => (
-                    <li key={link}>
-                      <a
-                        href="#"
-                        className="text-[14px] leading-5 font-normal text-brand-100 transition-colors hover:text-brand-50"
+                  {links.map(({ label, href }) => (
+                    <li key={label}>
+                      <Action
+                        href={href}
+                        className="text-[14px] leading-5 font-normal text-brand-100 hover:text-brand-50"
                       >
-                        {link}
-                      </a>
+                        {label}
+                      </Action>
                     </li>
                   ))}
                 </ul>

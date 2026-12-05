@@ -5,6 +5,8 @@ import step1Icon from '../assets/icons/steps/step-1.webp'
 import step2Icon from '../assets/icons/steps/step-2.webp'
 import step3Icon from '../assets/icons/steps/step-3.webp'
 import step4Icon from '../assets/icons/steps/step-4.webp'
+import Action from '../shared/Action'
+import { LINKS, linkOr } from '../data/links'
 
 const STEPS = [
   {
@@ -129,18 +131,18 @@ export default function MobileHowItWorks() {
       </ul>
 
       <div className="relative flex w-full items-start gap-3">
-        <button
-          type="button"
+        <Action
+          href={linkOr(LINKS.webApp)}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
         >
           Try it on Web
-        </button>
-        <button
-          type="button"
+        </Action>
+        <Action
+          href={linkOr(LINKS.appStore)}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-50 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-900"
         >
           Coming Soon
-        </button>
+        </Action>
       </div>
     </section>
   )
