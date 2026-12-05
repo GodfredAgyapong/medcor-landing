@@ -2,6 +2,7 @@ import openBeds from '../assets/images/benefits/open-beds.webp'
 import bookABed from '../assets/images/benefits/book-a-bed.webp'
 import pricesUpfront from '../assets/images/benefits/prices-upfront.webp'
 import orderMedicines from '../assets/images/benefits/order-medicines.webp'
+import emergencyIcon from '../assets/images/emergency-icon.webp'
 import Reveal from '../shared/Reveal'
 
 function BenefitCopy({ title, description }) {
@@ -100,11 +101,38 @@ export default function BenefitsSection() {
           </article>
 
           <article className="flex flex-1 flex-col gap-4 rounded-[32px] bg-grey-100 p-8">
-            {/* Illustration slot is empty in the Figma design */}
-            <div className="h-[269px] w-full rounded-[16px] bg-white" />
+            {/*
+              In Figma this is a cropped phone frame, but only the prompt shows
+              through the 269px window. Built as markup rather than a flat
+              export: Figma renders frames at 1x, which would be soft on a 2x
+              screen, and the mobile design draws this same prompt as markup.
+              The 53px offset puts it exactly where the crop does.
+            */}
+            <div className="flex h-[269px] w-full shrink-0 flex-col items-center overflow-hidden rounded-[16px] bg-[#f8f9f8] pt-[53px]">
+              <div className="flex w-[215px] flex-col items-center gap-4">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={emergencyIcon}
+                  alt=""
+                  aria-hidden="true"
+                  width="131"
+                  height="87"
+                  className="block h-[87px] w-[131px] object-contain"
+                />
+                <div className="flex w-full flex-col items-center gap-2 text-center">
+                  <p className="w-full text-[18px] leading-6 font-normal text-ink-500">
+                    Is someone in danger?
+                  </p>
+                  <p className="w-full text-[14px] leading-5 font-normal text-grey-900">
+                    Are you or any of your relatives at health risk?
+                  </p>
+                </div>
+              </div>
+            </div>
             <BenefitCopy
-              title="Book appointments easily"
-              description="Pick a real open slot in just a few steps"
+              title="Emergency? Get help instantly"
+              description="Need urgent assistance? Access help as quick as possible"
             />
           </article>
         </div>

@@ -52,6 +52,7 @@ IMAGES = [
     ("src/assets/images/problem-endless-calls.png", 84, (419, 629)),
     ("src/assets/images/problem-long-waits.png", 84, (626, 469)),
     ("src/assets/images/problem-care-for-parents.png", 84, (418, 626)),
+    ("src/assets/images/emergency-icon.png", 90, (131, 87)),
     ("src/assets/images/solution-background.png", 85, None),
     ("src/assets/images/how-it-works-background.png", 85, None),
 ]

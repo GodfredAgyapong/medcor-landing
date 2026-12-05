@@ -293,8 +293,11 @@ than silently corrected — change them here when you decide:
 
 - The Medicines panel's button says "Find a specialist" and the Lab Scans
   panel's says "Find a hospital bed". See `src/data/solutionCategories.js`.
-- The last card in the Why Medcor grid repeats "Book appointments easily" and
-  has an empty illustration slot.
+- The fifth Why Medcor card is "Emergency? Get help instantly". In Figma its
+  illustration is a cropped phone frame, but only the prompt shows through the
+  269px window, so it is built as markup. Figma renders frames at 1x, which
+  would be soft on a 2x screen, and the mobile design already draws the same
+  prompt as markup.
 - Five of the six Solution panels have an empty media slot; only Beds has an
   animation. Drop files into `public/videos` and set `media` in
   `src/data/solutionCategories.js` when the rest are ready.

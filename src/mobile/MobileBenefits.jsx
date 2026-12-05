@@ -2,6 +2,7 @@ import openBeds from '../assets/images/benefits/open-beds.webp'
 import pricesUpfront from '../assets/images/benefits/prices-upfront.webp'
 import bookABed from '../assets/images/benefits/book-a-bed.webp'
 import orderMedicines from '../assets/images/benefits/order-medicines.webp'
+import emergencyIcon from '../assets/images/emergency-icon.webp'
 import Reveal from '../shared/Reveal'
 
 /** Crop geometry per card, straight from the mobile design. */
@@ -47,11 +48,11 @@ const CARDS = [
     },
   },
   {
-    // Illustration slot is empty in the design.
-    title: 'Book appointments easily',
-    description: 'Pick a real open slot in just a few steps',
-    height: 152.172,
-    image: null,
+    // The illustration is a laid-out prompt rather than a screenshot, so it
+    // sizes itself from its content instead of taking a fixed height.
+    title: ['Emergency?', 'Get help instantly'],
+    description: 'Need urgent assistance? Access help as quick as possible',
+    emergency: true,
   },
 ]
 
@@ -72,11 +73,35 @@ export default function MobileBenefits() {
         </p>
       </Reveal>
 
-      {CARDS.map(({ title, description, height, image }, index) => (
+      {CARDS.map(({ title, description, height, image, emergency }, index) => (
         <article
-          key={`${title}-${index}`}
+          key={`${Array.isArray(title) ? title.join(' ') : title}-${index}`}
           className="flex w-full flex-col items-start gap-4 overflow-hidden rounded-[24px] bg-grey-100 px-4 pt-4 pb-5"
         >
+          {emergency ? (
+            <div className="flex w-full shrink-0 flex-col items-center justify-center overflow-hidden rounded-[12px] bg-white px-4 py-5">
+              <div className="flex w-[224px] flex-col items-center gap-4">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={emergencyIcon}
+                  alt=""
+                  aria-hidden="true"
+                  width="131"
+                  height="87"
+                  className="block h-[87px] w-[131px] object-contain"
+                />
+                <div className="flex w-full flex-col items-center gap-2 text-center">
+                  <p className="w-full text-[18px] leading-6 font-normal text-ink-500">
+                    Is someone in danger?
+                  </p>
+                  <p className="w-full text-[14px] leading-5 font-normal text-grey-900">
+                    Are you or any of your relatives at health risk?
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
           <div
             className="relative w-full shrink-0 overflow-hidden rounded-[12px] bg-white"
             style={{ height }}
@@ -102,9 +127,18 @@ export default function MobileBenefits() {
               />
             ) : null}
           </div>
+          )}
 
           <div className="flex w-full flex-col items-start gap-1.5 overflow-hidden px-1">
-            <h3 className="w-full text-[22px] leading-7 font-normal text-ink-500">{title}</h3>
+            <h3 className="w-full text-[22px] leading-7 font-normal text-ink-500">
+              {Array.isArray(title)
+                ? title.map((line, i) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))
+                : title}
+            </h3>
             <p className="w-full text-[15px] leading-[22px] font-normal text-grey-900">
               {description}
             </p>
