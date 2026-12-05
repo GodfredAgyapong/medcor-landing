@@ -2,6 +2,7 @@ import openBeds from '../assets/images/benefits/open-beds.webp'
 import pricesUpfront from '../assets/images/benefits/prices-upfront.webp'
 import bookABed from '../assets/images/benefits/book-a-bed.webp'
 import orderMedicines from '../assets/images/benefits/order-medicines.webp'
+import Reveal from '../shared/Reveal'
 
 /** Crop geometry per card, straight from the mobile design. */
 const CARDS = [
@@ -58,7 +59,7 @@ export default function MobileBenefits() {
   return (
     <section className="flex w-full flex-col items-center gap-4 px-6 py-14">
       {/* Intro */}
-      <div className="flex w-full flex-col items-center gap-3 overflow-hidden pb-4">
+      <Reveal className="flex w-full flex-col items-center gap-3 overflow-hidden pb-4">
         <p className="w-full text-center text-[14px] leading-5 font-normal text-black">
           WHY MEDCOR
         </p>
@@ -69,7 +70,7 @@ export default function MobileBenefits() {
         <p className="w-full text-center text-[16px] leading-6 font-normal text-[#002d2a]">
           Fewer calls, clearer prices, one trusted network
         </p>
-      </div>
+      </Reveal>
 
       {CARDS.map(({ title, description, height, image }, index) => (
         <article

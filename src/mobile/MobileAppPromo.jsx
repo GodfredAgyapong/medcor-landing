@@ -3,6 +3,7 @@ import googlePlayIconLight from '../assets/icons/google-play-light.svg'
 import photo from '../assets/images/waitlist-background.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 export default function MobileAppPromo() {
   return (
@@ -15,7 +16,7 @@ export default function MobileAppPromo() {
         className="pointer-events-none absolute top-0 left-[-3.85%] h-[142.86%] w-[384.62%] max-w-none"
       />
 
-      <div className="relative flex w-full flex-col items-start gap-5 overflow-hidden px-6 pt-14 pb-2">
+      <Reveal className="relative flex w-full flex-col items-start gap-5 overflow-hidden px-6 pt-14 pb-2">
         {/* 290px keeps the design's three-line break. */}
         <h2 className="font-display w-[290px] text-[32px] leading-10 text-ink-500">
           Be part of Medcor. Revolutionize healthcare in Africa
@@ -53,7 +54,7 @@ export default function MobileAppPromo() {
             Join Waitlist
           </Action>
         </div>
-      </div>
+      </Reveal>
 
       {/* Phone photo: a 390x440 window onto the same image. */}
       <div className="relative h-[440px] w-full shrink-0 overflow-hidden">

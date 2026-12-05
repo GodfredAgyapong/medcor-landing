@@ -4,6 +4,7 @@ import squiggleArrow from '../assets/icons/squiggle-arrow.svg'
 import caretIcon from '../assets/icons/faq-caret.svg'
 import Action from '../shared/Action'
 import { LINKS, telHref } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 /**
  * The Figma file only specifies the collapsed rows — no answer copy exists for
@@ -62,7 +63,7 @@ export default function FaqSection() {
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
         {/* Intro + concierge prompt */}
         <div className="absolute top-[66px] left-[98px] flex w-[507px] flex-col gap-16">
-          <div className="flex w-full flex-col gap-2">
+          <Reveal className="flex w-full flex-col gap-2">
             <p className="w-full text-[16px] leading-6 font-normal text-ink-500">FAQ</p>
             <div className="flex w-full flex-col">
               <h2 className="font-display w-full text-[36px] leading-[48px] text-ink-500">
@@ -72,7 +73,7 @@ export default function FaqSection() {
                 Still unsure? Our team and the AMTC concierge are here to help.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           <div className="relative h-[264px] w-[303px]">
             <div className="absolute top-0 left-0 h-[152px] w-[148px] overflow-hidden">

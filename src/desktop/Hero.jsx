@@ -11,7 +11,8 @@ export default function Hero() {
         <img
           src={heroMockup}
           alt="The Medcor web app and mobile app side by side"
-          className="pointer-events-none absolute top-[calc(50%-3px)] left-[629px] h-[399px] w-[754px] -translate-y-1/2 object-cover"
+          className="hero-fade pointer-events-none absolute top-[calc(50%-3px)] left-[629px] h-[399px] w-[754px] -translate-y-1/2 object-cover"
+          style={{ animationDelay: '420ms' }}
         />
 
         {/* Copy + actions */}
@@ -19,16 +20,24 @@ export default function Hero() {
           <div className="flex flex-col gap-[45px] text-white">
             {/* Two 49px lines with a 16px gap — a 114px block, as in the design. */}
             <h1 className="font-display text-[64px]">
-              <span className="block mb-4 leading-[49px]">Every kind of care,</span>
-              <span className="block leading-[49px]">in one place</span>
+              <span className="hero-rise mb-4 block leading-[49px]">Every kind of care,</span>
+              <span
+                className="hero-rise block leading-[49px]"
+                style={{ animationDelay: '110ms' }}
+              >
+                in one place
+              </span>
             </h1>
-            <p className="w-[429px] text-[16px] leading-6 font-normal">
+            <p
+              className="hero-rise w-[429px] text-[16px] leading-6 font-normal"
+              style={{ animationDelay: '220ms' }}
+            >
               Find a specialist, a hospital bed, a lab test or your medicine in minutes. No phone
               calls, no queues.
             </p>
           </div>
 
-          <div className="flex items-center gap-[13px]">
+          <div className="hero-rise flex items-center gap-[13px]" style={{ animationDelay: '320ms' }}>
             <AppDownloadPill />
             <Action
               href={linkOr(LINKS.waitlist)}

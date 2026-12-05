@@ -7,6 +7,8 @@ import step3Icon from '../assets/icons/steps/step-3.webp'
 import step4Icon from '../assets/icons/steps/step-4.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
+import useScrubbedVideo from '../hooks/useScrubbedVideo'
 
 const STEPS = [
   {
@@ -39,9 +41,11 @@ const STEPS = [
 export default function MobileHowItWorks() {
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
+  const [sectionRef, videoRef] = useScrubbedVideo()
 
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       className="relative flex w-full flex-col items-start gap-8 bg-white px-6 py-14"
     >
@@ -53,7 +57,7 @@ export default function MobileHowItWorks() {
       />
 
       {/* Intro */}
-      <div className="relative flex w-full flex-col items-center gap-4">
+      <Reveal className="relative flex w-full flex-col items-center gap-4">
         <p className="w-full text-center text-[14px] leading-5 font-normal text-black">
           HOW MEDCOR WORKS
         </p>
@@ -61,16 +65,17 @@ export default function MobileHowItWorks() {
         <h2 className="font-display w-[260px] text-center text-[28px] leading-9 text-ink-500">
           From search to seen in four easy steps
         </h2>
-      </div>
+      </Reveal>
 
       {/* Walkthrough animation */}
       <div className="relative h-[231.986px] w-full shrink-0 overflow-hidden rounded-[24px] bg-white">
+        {/* Playhead follows scroll — see useScrubbedVideo. */}
         <video
+          ref={videoRef}
           src="/videos/how-it-works-animation.mp4"
-          autoPlay
-          loop
           muted
           playsInline
+          preload="auto"
           className="size-full object-cover"
         />
       </div>

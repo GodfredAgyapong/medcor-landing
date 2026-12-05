@@ -88,6 +88,28 @@ panel all grow and shrink with the viewport. At 390px they land on their exact
 design sizes — 366, 342 and 342 — and at 430px or 360px everything still lines
 up on one gutter. Checked at 360, 390 and 430 with no horizontal scroll.
 
+## Motion
+
+Seven effects, all opacity/transform only so no section ever reflows — the
+measured heights are unchanged. Every one sits inside
+`prefers-reduced-motion: no-preference`, so the reduced-motion default is the
+plain static page.
+
+| Effect | Where | How |
+|---|---|---|
+| Section intro reveal | both layouts, 14 blocks desktop / 19 mobile | `Reveal` + `useInView`, fade up 16px staggered 60ms, fires once |
+| Hero entrance | both | headline lines at 0/110ms, copy 220ms, buttons 320ms, mockup fades at 420ms |
+| Partner marquee | desktop | two identical rows looping to -50%; pauses on hover/focus |
+| Problem snap-scroll | both | `scroll-snap-type: x mandatory`; desktop adds prev/next arrows that step one card (420px) and fade out at each end |
+| Solution crossfade | both | only the active panel renders; its copy is keyed so it re-animates, while the media sits outside that key so tabs sharing a clip reuse the same `<video>` and never restart |
+| Bento hover | desktop | `scale: 1.03` on the screenshot inside its rounded window — the standalone `scale` property, which composes with the Tailwind `translate` two of those crops depend on |
+| Video scrub | both | `useScrubbedVideo` maps the How It Works section's travel through the viewport onto `currentTime`; falls back to autoplay+loop under reduced motion or if metadata never loads |
+
+Two traps worth remembering if you add more: animating `transform` on anything
+carrying a Tailwind `translate-*`/`-translate-*` utility silently overwrites its
+position, and React drops CSS custom properties set through inline `style`, so
+per-element values go through real properties or utility classes.
+
 ## Design tokens
 
 Figma variables are mapped to Tailwind theme tokens in `src/index.css`:

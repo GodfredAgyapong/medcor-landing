@@ -7,6 +7,8 @@ import step3Icon from '../assets/icons/steps/step-3.webp'
 import step4Icon from '../assets/icons/steps/step-4.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
+import useScrubbedVideo from '../hooks/useScrubbedVideo'
 
 const STEPS = [
   {
@@ -89,9 +91,14 @@ function Step({ step, isOpen, onToggle }) {
 export default function HowItWorks() {
   // Every step is collapsed in the design.
   const [openId, setOpenId] = useState(null)
+  const [sectionRef, videoRef] = useScrubbedVideo()
 
   return (
-    <section id="how-it-works" className="relative h-[747px] w-full overflow-hidden bg-white">
+    <section
+      ref={sectionRef}
+      id="how-it-works"
+      className="relative h-[747px] w-full overflow-hidden bg-white"
+    >
       <img
         src={background}
         alt=""
@@ -101,14 +108,14 @@ export default function HowItWorks() {
 
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
         {/* Intro */}
-        <div className="absolute top-[63px] left-1/2 flex w-[783px] -translate-x-1/2 flex-col items-center gap-4">
+        <Reveal className="absolute top-[63px] left-1/2 flex w-[783px] -translate-x-1/2 flex-col items-center gap-4">
           <p className="w-full text-center text-[16px] leading-6 font-normal text-black">
             HOW MEDCOR WORKS
           </p>
           <h2 className="font-display w-full text-center text-[36px] leading-[38px] text-ink-500">
             From search to seen in four easy steps
           </h2>
-        </div>
+        </Reveal>
 
         {/* Steps */}
         <div className="absolute top-[calc(50%+23.5px)] left-[98px] flex w-[455px] -translate-y-1/2 flex-col gap-12">
@@ -141,12 +148,13 @@ export default function HowItWorks() {
 
         {/* Walkthrough animation */}
         <div className="absolute top-[213px] left-[625px] h-[485px] w-[715px] overflow-hidden rounded-[32px] bg-white">
+          {/* Playhead follows scroll — see useScrubbedVideo. */}
           <video
+            ref={videoRef}
             src="/videos/how-it-works-animation.mp4"
-            autoPlay
-            loop
             muted
             playsInline
+            preload="auto"
             className="size-full object-cover"
           />
         </div>

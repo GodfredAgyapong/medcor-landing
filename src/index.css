@@ -126,6 +126,115 @@
   background-position: 22px 10px;
 }
 
+/* ---------------------------------------------------------------------------
+   Motion
+
+   Everything here moves only opacity and transform, so no section ever
+   reflows. Each effect is wrapped in `prefers-reduced-motion: no-preference`,
+   which means the reduced-motion default is the plain, static page.
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Section intros: fade up 16px, staggered by the Reveal wrapper. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-reveal][data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.6, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+
+  /* Hero entrance: headline lines, then copy, then the mockup. */
+  .hero-rise {
+    animation: hero-rise 0.75s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /*
+    The hero mockup already carries a Tailwind translate utility, so this
+    fades opacity only — animating `transform` would overwrite its position.
+  */
+  .hero-fade {
+    animation: hero-fade 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Solution panel: content crossfades when the tab changes. */
+  .panel-swap {
+    animation: panel-swap 0.35s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+  @keyframes panel-swap {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Partner logos: one continuous loop of a duplicated row. */
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 48s) linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /*
+    Why Medcor: the screenshot eases up inside its rounded window. Uses the
+    standalone `scale` property, which composes with the Tailwind `translate`
+    utilities two of these images rely on for their crop.
+  */
+  .bento-zoom img {
+    transition: scale 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .bento-zoom:hover img {
+    scale: 1.03;
+  }
+}
+
+/* Problem cards: snap as they are swiped or stepped through. */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.snap-row > * > * {
+  scroll-snap-align: start;
+}
+
 @utility container-page {
   /* The design is a 1440px frame with 100px gutters -> 1240px of content. */
   width: 100%;

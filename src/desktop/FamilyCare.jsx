@@ -2,6 +2,7 @@ import familyPhoto from '../assets/images/family-care.webp'
 import benefitIcon from '../assets/icons/benefit-dot.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr, telHref } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 // `leading` differs per row in the design: 26 / 24 / 26.
 const BENEFITS = [
@@ -25,7 +26,7 @@ export default function FamilyCare() {
         />
 
         <div className="absolute top-1/2 left-[97px] flex w-[479px] -translate-y-1/2 flex-col gap-8">
-          <div className="flex w-full flex-col gap-5">
+          <Reveal className="flex w-full flex-col gap-5">
             <h2 className="font-display w-full text-[40px] leading-[49px] text-ink-900">
               Care for Mum &amp; Dad
             </h2>
@@ -33,7 +34,7 @@ export default function FamilyCare() {
               Find, book and pay for care across vetted private hospitals in Ghana, with 50% off the
               basic consultation fee during the first week.
             </p>
-          </div>
+          </Reveal>
 
           <ul className="flex w-[416px] flex-col gap-2.5 py-2.5">
             {BENEFITS.map(({ lead, rest, leading }) => (

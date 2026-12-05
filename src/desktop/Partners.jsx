@@ -22,26 +22,47 @@ const LOGOS = [
   { src: luccaHealth, alt: 'Lucca Health', width: 211, height: 30 },
 ]
 
+function LogoRow({ ariaHidden = false }) {
+  return (
+    <ul
+      className="flex shrink-0 items-center gap-[55px] pr-[55px]"
+      aria-hidden={ariaHidden || undefined}
+    >
+      {LOGOS.map(({ src, alt, width, height }, index) => (
+        <li key={`${alt}-${index}`} className="shrink-0">
+          <img
+            src={src}
+            alt={ariaHidden ? '' : alt}
+            width={width}
+            height={height}
+            style={{ width, height }}
+            className="block object-cover"
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function Partners() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <p className="font-display w-full text-center text-[18px] leading-7 text-ink-500">
         Trusted by leading health facilities in the AMTC network
       </p>
-      <ul className="flex w-full shrink-0 items-center gap-[55px]">
-        {LOGOS.map(({ src, alt, width, height }, index) => (
-          <li key={`${alt}-${index}`} className="shrink-0">
-            <img
-              src={src}
-              alt={alt}
-              width={width}
-              height={height}
-              style={{ width, height }}
-              className="block object-cover"
-            />
-          </li>
-        ))}
-      </ul>
+
+      {/*
+        The row is wider than the frame in the design, so it reads as a
+        continuous band. Two identical copies scroll as one track and the
+        animation loops at -50%, which lands copy two exactly where copy one
+        started. Hovering pauses it; reduced motion leaves it still.
+      */}
+      <div className="marquee relative w-full overflow-hidden">
+        <div className="marquee-track flex w-max items-center">
+          <LogoRow />
+          <LogoRow ariaHidden />
+        </div>
+      </div>
     </div>
   )
 }

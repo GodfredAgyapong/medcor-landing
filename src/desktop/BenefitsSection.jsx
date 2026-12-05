@@ -2,6 +2,7 @@ import openBeds from '../assets/images/benefits/open-beds.webp'
 import bookABed from '../assets/images/benefits/book-a-bed.webp'
 import pricesUpfront from '../assets/images/benefits/prices-upfront.webp'
 import orderMedicines from '../assets/images/benefits/order-medicines.webp'
+import Reveal from '../shared/Reveal'
 
 function BenefitCopy({ title, description }) {
   return (
@@ -16,7 +17,7 @@ export default function BenefitsSection() {
   return (
     <section className="dot-grid relative -mt-[2px] w-full pt-[63px] pb-[214px]">
       {/* Intro */}
-      <div className="mx-auto flex flex-col items-center gap-4 text-center">
+      <Reveal className="mx-auto flex flex-col items-center gap-4 text-center">
         <p className="text-[16px] leading-6 font-normal text-black">WHY MEDCOR</p>
         <div className="flex w-[836px] flex-col items-center gap-2">
           <h2 className="font-display w-full text-[36px] leading-[48px] text-[#031a00]">
@@ -26,7 +27,7 @@ export default function BenefitsSection() {
             Fewer calls, clearer prices, one trusted network
           </p>
         </div>
-      </div>
+      </Reveal>
 
       {/* Bento grid */}
       <div className="mx-auto mt-16 flex w-[1245px] flex-col gap-5">
@@ -38,7 +39,7 @@ export default function BenefitsSection() {
               title="See open beds at a glance"
               description="Live bed status by ward, with the time it was updated. No more calling hospital after hospital"
             />
-            <div className="relative h-[615px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
+            <div className="bento-zoom relative h-[615px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
               <img
                 src={openBeds}
                 alt=""
@@ -50,7 +51,7 @@ export default function BenefitsSection() {
 
           {/* Top right */}
           <article className="col-start-2 row-start-1 flex flex-col gap-4 overflow-hidden rounded-[32px] bg-grey-100 p-8">
-            <div className="relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
+            <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
               <img
                 src={pricesUpfront}
                 alt=""
@@ -66,7 +67,7 @@ export default function BenefitsSection() {
 
           {/* Bottom right */}
           <article className="col-start-2 row-start-2 flex flex-col gap-4 overflow-hidden rounded-[32px] bg-grey-100 p-8">
-            <div className="relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
+            <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
               <img
                 src={bookABed}
                 alt=""
@@ -84,7 +85,7 @@ export default function BenefitsSection() {
         {/* Bottom row */}
         <div className="flex w-full items-stretch gap-[15px]">
           <article className="flex flex-1 flex-col gap-4 rounded-[32px] bg-grey-100 p-8">
-            <div className="relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
+            <div className="bento-zoom relative h-[269px] w-full shrink-0 overflow-hidden rounded-[16px] bg-white">
               <img
                 src={orderMedicines}
                 alt=""

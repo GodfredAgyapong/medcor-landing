@@ -2,6 +2,7 @@ import familyPhoto from '../assets/images/family-care.webp'
 import benefitIcon from '../assets/icons/benefit-dot.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr, telHref } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 // `leading` and the icon's top nudge differ per row in the design.
 const BENEFITS = [
@@ -37,14 +38,16 @@ export default function MobileFamilyCare() {
         className="h-[280px] w-full shrink-0 rounded-[24px] object-cover"
       />
 
-      <h2 className="font-display text-[32px] leading-[42px] text-ink-900">
-        Care for Mum &amp; Dad
-      </h2>
+      <Reveal className="flex w-full flex-col gap-6" stagger={80}>
+        <h2 className="font-display text-[32px] leading-[42px] text-ink-900">
+          Care for Mum &amp; Dad
+        </h2>
 
-      <p className="w-full text-[16px] leading-[26px] font-normal text-ink-500">
-        Find, book and pay for care across vetted private hospitals in Ghana, with 50% off the basic
-        consultation fee during the first week.
-      </p>
+        <p className="w-full text-[16px] leading-[26px] font-normal text-ink-500">
+          Find, book and pay for care across vetted private hospitals in Ghana, with 50% off the
+          basic consultation fee during the first week.
+        </p>
+      </Reveal>
 
       <ul className="flex w-full flex-col items-start gap-3 overflow-hidden">
         {BENEFITS.map(({ lead, rest, leading, iconTop }) => (

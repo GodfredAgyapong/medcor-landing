@@ -4,6 +4,7 @@ import squiggleArrow from '../assets/icons/squiggle-arrow.svg'
 import caretIcon from '../assets/icons/faq-caret.svg'
 import Action from '../shared/Action'
 import { LINKS, telHref } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 /** No answer copy exists in the Figma file yet; fill `answer` to make a row expandable. */
 const QUESTIONS = [
@@ -18,7 +19,7 @@ export default function MobileFaq() {
 
   return (
     <section id="faq" className="flex w-full flex-col items-start bg-white px-6 pt-14 pb-14">
-      <div className="flex w-full flex-col items-start">
+      <Reveal className="flex w-full flex-col items-start">
         <p className="w-full text-[14px] leading-5 font-normal text-ink-500">FAQ</p>
         <h2 className="font-display mt-2 w-[304px] text-[32px] leading-[42.667px] text-ink-500">
           Questions, answered
@@ -26,7 +27,7 @@ export default function MobileFaq() {
         <p className="mt-2 w-full text-[16px] leading-6 font-normal text-grey-900">
           Still unsure? Our team and the AMTC concierge are here to help.
         </p>
-      </div>
+      </Reveal>
 
       <ul className="mt-8 flex w-full flex-col gap-3">
         {QUESTIONS.map((item) => {

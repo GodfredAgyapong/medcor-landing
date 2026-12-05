@@ -4,6 +4,7 @@ import background from '../assets/images/solution-background-mobile.webp'
 import checkBadge from '../assets/icons/check-badge.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -22,7 +23,7 @@ export default function MobileSolution() {
       />
 
       {/* Intro */}
-      <div className="relative flex w-full flex-col items-center gap-4 px-6">
+      <Reveal className="relative flex w-full flex-col items-center gap-4 px-6">
         <p className="w-full text-center text-[14px] leading-5 font-normal text-black">
           THE SOLUTION
         </p>
@@ -34,7 +35,7 @@ export default function MobileSolution() {
           Every day, families in Ghana lose hours on calls, queues and guesswork just to reach the
           care they need.
         </p>
-      </div>
+      </Reveal>
 
       {/* Swipeable category pills */}
       <div
@@ -88,7 +89,7 @@ export default function MobileSolution() {
           ) : null}
         </div>
 
-        <div className="flex w-full flex-col items-start gap-5 overflow-hidden px-5 py-6">
+        <div key={active.id} className="panel-swap flex w-full flex-col items-start gap-5 overflow-hidden px-5 py-6">
           <p className="w-full text-[14px] leading-5 font-medium text-ink-500">{active.eyebrow}</p>
           <h3 className="font-display text-[20px] leading-[26.667px] text-ink-500">
             {active.heading}

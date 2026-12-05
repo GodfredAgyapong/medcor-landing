@@ -2,6 +2,7 @@ import AppDownloadPill from './AppDownloadPill'
 import background from '../assets/images/waitlist-background.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 export default function WaitlistCta() {
   return (
@@ -15,7 +16,7 @@ export default function WaitlistCta() {
       />
 
       <div className="relative mx-auto h-full w-full max-w-[1440px]">
-        <div className="absolute top-[223px] left-[100px] flex w-[710px] flex-col gap-8">
+        <Reveal className="absolute top-[223px] left-[100px] flex w-[710px] flex-col gap-8">
           <h2 className="font-display w-full text-[48px] leading-[60px] text-ink-500">
             Be part of Medcor. Revolutionize healthcare in Africa
           </h2>
@@ -23,7 +24,7 @@ export default function WaitlistCta() {
             Join the Medcor waitlist for priority access to instant specialist bookings, real-time
             bed tracking, lab scheduling, and fast medication delivery—all in one place
           </p>
-        </div>
+        </Reveal>
 
         <div className="absolute top-[491px] left-[100px] flex items-center gap-[13px]">
           <AppDownloadPill variant="green" />

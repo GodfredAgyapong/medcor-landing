@@ -4,6 +4,7 @@ import solutionBackground from '../assets/images/solution-background.webp'
 import checkBadge from '../assets/icons/check-badge.webp'
 import Action from '../shared/Action'
 import { LINKS, linkOr } from '../data/links'
+import Reveal from '../shared/Reveal'
 
 const GLASS_SHADOW =
   '1.25px 0px 0px 0px #e6e6e6, -1.25px 0px 0px 0px #e6e6e6, 0px 8px 15px 0px rgba(0,0,0,0.02)'
@@ -29,17 +30,17 @@ function CategoryTab({ category, isActive, onSelect }) {
   )
 }
 
-function CategoryPanel({ category, isActive }) {
+function CategoryPanel({ category }) {
   return (
     <div
       role="tabpanel"
       id={`solution-panel-${category.id}`}
       aria-labelledby={`solution-tab-${category.id}`}
-      hidden={!isActive}
       className="relative h-[729px] w-[1228px] overflow-hidden rounded-[32px] bg-white"
     >
       <div className="absolute top-1/2 left-14 flex w-[528px] -translate-y-1/2 flex-col gap-8">
-        <div className="flex w-full flex-col gap-8">
+        <div key={category.id} className="panel-swap flex w-full flex-col gap-8">
+          <div className="flex w-full flex-col gap-8">
           <div className="flex w-[528px] flex-col gap-8 text-ink-500">
             <p className="text-[16px] leading-6 font-medium">{category.eyebrow}</p>
             <h3 className="font-display text-[36px] leading-[48px]">{category.heading}</h3>
@@ -66,8 +67,9 @@ function CategoryPanel({ category, isActive }) {
           href={linkOr(LINKS.webApp)}
           className="flex h-10 w-fit items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
         >
-          {category.cta}
-        </Action>
+            {category.cta}
+          </Action>
+        </div>
       </div>
 
       {/* Media slot — 518x518 at (635, 105) in the design */}
@@ -90,6 +92,7 @@ function CategoryPanel({ category, isActive }) {
 
 export default function SolutionSection() {
   const [activeId, setActiveId] = useState(SOLUTION_CATEGORIES[0].id)
+  const active = SOLUTION_CATEGORIES.find((category) => category.id === activeId)
 
   return (
     <section id="services" className="relative w-full overflow-hidden">
@@ -102,7 +105,7 @@ export default function SolutionSection() {
 
       <div className="relative flex flex-col items-center pt-[68px] pb-[154px]">
         {/* Intro */}
-        <div className="flex w-[836px] flex-col items-center gap-6 text-center">
+        <Reveal className="flex w-[836px] flex-col items-center gap-6 text-center">
           <p className="w-full text-[16px] leading-6 font-normal text-black">THE SOLUTION</p>
           <div className="flex w-full flex-col items-center gap-4">
             <h2 className="font-display w-full text-[36px] leading-[48px] text-[#031a00]">
@@ -113,7 +116,7 @@ export default function SolutionSection() {
               the care they need.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         {/* Category switcher */}
         <div role="tablist" aria-label="Care categories" className="mt-16 flex gap-2.5 p-2.5">
@@ -127,15 +130,9 @@ export default function SolutionSection() {
           ))}
         </div>
 
-        {/* Panels */}
+        {/* Panel — only the active one renders, so its copy can crossfade */}
         <div className="mt-16">
-          {SOLUTION_CATEGORIES.map((category) => (
-            <CategoryPanel
-              key={category.id}
-              category={category}
-              isActive={category.id === activeId}
-            />
-          ))}
+          <CategoryPanel category={active} />
         </div>
       </div>
     </section>

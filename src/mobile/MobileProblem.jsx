@@ -3,6 +3,7 @@ import noBedVisibility from '../assets/images/problem-no-bed-visibility.webp'
 import endlessCalls from '../assets/images/problem-endless-calls.webp'
 import longWaits from '../assets/images/problem-long-waits.webp'
 import careForParents from '../assets/images/problem-care-for-parents.webp'
+import Reveal from '../shared/Reveal'
 
 /** Same crops as the desktop design, in a 280x374 window. */
 const PROBLEMS = [
@@ -41,7 +42,7 @@ export default function MobileProblem() {
       <MobilePartners />
 
       {/* Section intro */}
-      <div className="mt-12 flex w-full flex-col items-center gap-4 px-6">
+      <Reveal className="mt-12 flex w-full flex-col items-center gap-4 px-6">
         <p className="w-full text-center text-[14px] leading-5 font-normal text-black">
           THE PROBLEM
         </p>
@@ -53,10 +54,10 @@ export default function MobileProblem() {
           Every day, families in Ghana lose hours on calls, queues and guesswork just to reach the
           care they need.
         </p>
-      </div>
+      </Reveal>
 
       {/* Swipeable cards */}
-      <div className="mt-12 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="snap-row mt-12 scroll-pl-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <ul className="flex w-max items-start gap-4 px-6">
           {PROBLEMS.map(({ title, description, src, frame }) => (
             <li key={title} className="flex w-[280px] shrink-0 flex-col gap-4">
