@@ -108,8 +108,8 @@ export default function BenefitsSection() {
               screen, and the mobile design draws this same prompt as markup.
               The 53px offset puts it exactly where the crop does.
             */}
-            <div className="flex h-[269px] w-full shrink-0 flex-col items-center overflow-hidden rounded-[16px] bg-[#f8f9f8] pt-[53px]">
-              <div className="flex w-[215px] flex-col items-center gap-4">
+            <div className="bento-zoom flex h-[269px] w-full shrink-0 flex-col items-center overflow-hidden rounded-[16px] bg-[#f8f9f8] pt-[53px]">
+              <div className="bento-zoom-inner flex w-[215px] flex-col items-center gap-4">
                 <img
                   loading="lazy"
                   decoding="async"

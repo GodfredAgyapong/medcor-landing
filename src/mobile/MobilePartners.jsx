@@ -38,7 +38,7 @@ const pct = (value, basis) => `${(value / basis) * 100}%`
 export default function MobilePartners() {
   return (
     <div className="flex w-full flex-col items-center">
-      <h2 className="font-display w-[224px] text-center text-[16px] leading-[21px] text-ink-500">
+      <h2 className="font-display w-full text-center text-[13px] leading-[21px] whitespace-nowrap text-ink-500">
         Trusted by leading health facilities in the AMTC network
       </h2>
 

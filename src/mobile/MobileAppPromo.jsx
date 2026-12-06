@@ -20,7 +20,7 @@ export default function MobileAppPromo() {
 
       <Reveal className="relative flex w-full flex-col items-start gap-5 overflow-hidden px-6 pt-14 pb-2">
         {/* 290px keeps the design's three-line break. */}
-        <h2 className="font-display w-[290px] text-[32px] leading-10 text-ink-500">
+        <h2 className="font-display w-[296px] text-[32px] leading-10 text-ink-500">
           Be part of Medcor. Revolutionize healthcare in Africa
         </h2>
 

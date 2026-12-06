@@ -1,5 +1,21 @@
 @import 'tailwindcss';
 
+/* ---------------------------------------------------------------------------
+   Display typeface
+
+   Headings are set in Geist Serif. It is not on Google Fonts yet, so it is
+   self-hosted from public/fonts; it is Vercel's, under the SIL Open Font
+   License, and the licence ships beside it.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /* Foundation / Brand Green */
   --color-brand-900: #112314;
@@ -20,13 +36,7 @@
   --color-neutral-30: #eef1f2;
 
   /* Type families */
-  /*
-    Headings are set in Geist, the same family as the buttons. The Figma file
-    specifies Gelica, which is licensed and not in this repository; rather than
-    stand in for it with a serif that does not match, the headings use a font
-    the site actually has.
-  */
-  --font-display: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geist Serif', ui-serif, Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-ui: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
@@ -221,10 +231,12 @@
     standalone `scale` property, which composes with the Tailwind `translate`
     utilities two of these images rely on for their crop.
   */
-  .bento-zoom img {
+  .bento-zoom img,
+  .bento-zoom .bento-zoom-inner {
     transition: scale 0.5s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
-  .bento-zoom:hover img {
+  .bento-zoom:hover img,
+  .bento-zoom:hover .bento-zoom-inner {
     scale: 1.03;
   }
 }

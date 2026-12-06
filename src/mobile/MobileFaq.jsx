@@ -14,7 +14,7 @@ export default function MobileFaq() {
     <section id="faq" className="flex w-full flex-col items-start bg-white px-6 pt-14 pb-14">
       <Reveal className="flex w-full flex-col items-start">
         <p className="w-full text-[14px] leading-5 font-normal text-ink-500">FAQ</p>
-        <h2 className="font-display mt-2 w-[304px] text-[32px] leading-[42.667px] text-ink-500">
+        <h2 className="font-display mt-2 w-[310px] text-[32px] leading-[42.667px] text-ink-500">
           Questions, answered
         </h2>
         <p className="mt-2 w-full text-[16px] leading-6 font-normal text-grey-900">
