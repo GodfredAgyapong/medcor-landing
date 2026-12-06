@@ -2,7 +2,6 @@ import MobileNav from './MobileNav'
 import BookingField, { FormActions, StepHeader } from '../shared/BookingFields'
 import PackageCard from '../shared/PackageCard'
 import useBookingForm from '../hooks/useBookingForm'
-import { BOOKING_PACKAGES } from '../data/booking'
 
 /**
  * Request Booking on a phone.
@@ -11,16 +10,19 @@ import { BOOKING_PACKAGES } from '../data/booking'
  * a match: the same form and the same package card, stacked, at the 24px
  * gutter the rest of the mobile site uses. The photo panel is left out — it
  * is decorative, and on a phone it would push the form off the first screen.
+ *
+ * Choosing a package is a scroll-snap row here rather than the desktop fan,
+ * which is what a thumb expects; it stands in until the mobile workflow for
+ * the deck arrives.
  */
 export default function MobileBookingPage() {
-  const { current, fields, values, setField, back, submit, done, isLast, step } = useBookingForm()
-  const pkg = BOOKING_PACKAGES[0]
+  const form = useBookingForm()
 
   return (
     <div className="relative w-full overflow-x-hidden bg-white">
       <MobileNav />
       <main className="flex w-full flex-col gap-10 px-6 pt-10 pb-14">
-        {done ? (
+        {form.done ? (
           <div className="flex w-full flex-col gap-[21px]">
             <p className="w-full text-[14px] leading-5 font-normal text-black">REQUEST SENT</p>
             <p className="font-ui w-full text-[22px] leading-7 font-normal text-black">
@@ -32,32 +34,59 @@ export default function MobileBookingPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={submit} className="flex w-full flex-col gap-8">
-            <StepHeader step={current} />
+          <form onSubmit={form.submit} className="flex w-full flex-col gap-8">
+            <StepHeader step={form.current} />
 
             <div className="flex w-full flex-col gap-6">
-              {fields.map((field) => (
+              {form.fields.map((field) => (
                 <BookingField
                   key={field.name}
                   field={field}
-                  value={values[field.name]}
-                  onChange={setField}
+                  value={form.values[field.name]}
+                  onChange={form.setField}
                 />
               ))}
             </div>
 
             <FormActions
-              onBack={step > 1 ? back : undefined}
-              submitLabel={isLast ? 'Submit Request' : 'Continue'}
+              onBack={form.step > 1 ? form.back : undefined}
+              submitLabel={form.isLast ? 'Submit Request' : 'Continue'}
             />
           </form>
         )}
 
-        <PackageCard
-          pkg={pkg}
-          className="w-full"
-          onChange={BOOKING_PACKAGES.length > 1 ? () => {} : undefined}
-        />
+        {form.choosing ? (
+          <div className="flex w-full flex-col gap-4">
+            <p className="text-[14px] leading-5 font-normal text-grey-900">
+              Swipe to choose a different package
+            </p>
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {form.packages.map((pkg, index) => (
+                <PackageCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  tall
+                  actionLabel="Choose this package"
+                  onAction={() => {
+                    form.setDeckIndex(index)
+                    form.setPackageIndex(index)
+                    form.closeChooser()
+                  }}
+                  className="w-[300px] shrink-0 snap-center"
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={form.closeChooser}
+              className="cursor-pointer self-start text-[14px] leading-5 font-medium text-brand-500 underline underline-offset-4"
+            >
+              Keep {form.selected.name}
+            </button>
+          </div>
+        ) : (
+          <PackageCard pkg={form.selected} className="w-full" onAction={form.openChooser} />
+        )}
       </main>
     </div>
   )
