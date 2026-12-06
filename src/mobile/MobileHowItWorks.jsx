@@ -64,7 +64,7 @@ export default function MobileHowItWorks() {
           HOW MEDCOR WORKS
         </p>
         {/* 260px keeps the design's two-line break. */}
-        <h2 className="font-display w-[260px] text-center text-[28px] leading-9 text-ink-500">
+        <h2 className="font-display w-[280px] text-center text-[28px] leading-9 text-ink-500">
           From search to seen in four easy steps
         </h2>
       </Reveal>
@@ -110,7 +110,7 @@ export default function MobileHowItWorks() {
                       height="32"
                       className="block size-8 shrink-0 object-contain"
                     />
-                    <span className="font-display text-[22px] leading-8 text-ink-500">
+                    <span className="font-display text-[22px] leading-8 whitespace-nowrap text-ink-500">
                       {step.title}
                     </span>
                   </span>
