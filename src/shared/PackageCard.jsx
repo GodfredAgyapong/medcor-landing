@@ -52,6 +52,9 @@ export default function PackageCard({
                     aria-hidden="true"
                     width="24"
                     height="24"
+                    /* Otherwise a mouse drag off an icon becomes a native
+                       image drag and the deck's swipe never starts. */
+                    draggable={false}
                     className="block size-6 shrink-0 object-contain"
                   />
                   <span className="min-w-px flex-1 text-[16px] leading-6 font-normal text-grey-900">

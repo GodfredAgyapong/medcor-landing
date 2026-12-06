@@ -128,6 +128,7 @@ export default function BookingField({ field, value, onChange }) {
           name={field.name}
           type={field.type}
           value={value}
+          onChange={(event) => set(event.target.value)}
           required={field.required}
           autoComplete={field.autoComplete}
           placeholder={field.placeholder}
