@@ -3,19 +3,14 @@ import PackageCard from './PackageCard'
 
 /*
  * How far each card sits from the one in front of it. The panel is 835px and
- * a card is 418px, which leaves 208px either side: three cards back at 68px
- * each is the widest fan that stays inside it.
+ * a card is 418px, which leaves 208px either side; two cards back at 68px
+ * each is the widest fan that stays inside it once rotation has widened the
+ * box. Wireframe 4 lines the cards up on their bottom edge, so they are
+ * anchored there and turned about it.
  */
 const STEP_X = 68
 const STEP_ROTATE = 4
 const STEP_SCALE = 0.06
-/* Cards behind also sit a little lower, so the fan reads as an arc. */
-const STEP_Y = 14
-/*
- * Cards further back than this are not rendered. Two keeps the widest card
- * inside the panel once rotation has widened its box, and five cards on
- * screen is about what a hand looks like.
- */
 const VISIBLE = 2
 /* How far a drag has to travel before it turns the card. */
 const THRESHOLD = 70
@@ -25,9 +20,9 @@ const THRESHOLD = 70
  *
  * The card in front is upright and sharp; the ones behind fan out to either
  * side, turned and stepped back. Drag, the arrow keys, or a click on a card
- * behind brings it forward, and the button on the front card chooses it.
+ * behind brings it forward, and the button on the front card selects it.
  */
-export default function PackageDeck({ packages, activeIndex, onActiveChange, onChoose }) {
+export default function PackageDeck({ packages, activeIndex, onActiveChange, onSelect }) {
   const [drag, setDrag] = useState(0)
   const pointer = useRef(null)
   const frameRef = useRef(null)
@@ -74,7 +69,7 @@ export default function PackageDeck({ packages, activeIndex, onActiveChange, onC
       tabIndex={0}
       role="group"
       aria-label="Choose a care package"
-      className="relative flex h-[494px] w-full touch-pan-y items-center justify-center outline-none select-none"
+      className="relative h-[494px] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
@@ -88,7 +83,6 @@ export default function PackageDeck({ packages, activeIndex, onActiveChange, onC
         // While dragging, the whole fan leans with the pointer.
         const lean = drag / 12
         const x = offset * STEP_X + (isActive ? drag : drag / 3)
-        const y = Math.abs(offset) * STEP_Y
         const rotate = offset * STEP_ROTATE + lean
         const scale = 1 - Math.abs(offset) * STEP_SCALE
 
@@ -98,21 +92,22 @@ export default function PackageDeck({ packages, activeIndex, onActiveChange, onC
             aria-hidden={isActive ? undefined : 'true'}
             onClick={isActive ? undefined : () => onActiveChange(index)}
             style={{
-              transform: `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`,
+              transform: `translateX(calc(-50% + ${x}px)) rotate(${rotate}deg) scale(${scale})`,
               zIndex: VISIBLE - Math.abs(offset),
               opacity: 1 - Math.abs(offset) * 0.18,
-              transition: pointer.current ? 'none' : 'transform 0.35s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 0.35s',
+              transition: pointer.current
+                ? 'none'
+                : 'transform 0.35s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 0.35s',
             }}
-            className={`absolute w-[418px] origin-bottom ${
+            className={`absolute bottom-0 left-1/2 w-[418px] origin-bottom ${
               isActive ? '' : 'cursor-pointer'
             }`}
           >
             <PackageCard
               pkg={pkg}
-              tall
               interactive={isActive}
-              actionLabel="Choose this package"
-              onAction={isActive ? onChoose : undefined}
+              actionLabel="Select Package"
+              onAction={isActive ? onSelect : undefined}
               className="w-full shadow-[0_18px_40px_rgba(17,35,20,0.18)]"
             />
           </div>

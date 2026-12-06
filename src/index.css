@@ -200,6 +200,21 @@
     }
   }
 
+  /* The hand over the package deck, nudging sideways to say "swipe". */
+  .swipe-hand {
+    animation: swipe-hand 2.4s ease-in-out infinite;
+  }
+  @keyframes swipe-hand {
+    0%,
+    60%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(26px);
+    }
+  }
+
   /* Waitlist dialog: the scrim fades, the panel comes up under it. */
   .dialog-scrim {
     animation: dialog-scrim 0.25s ease-out both;

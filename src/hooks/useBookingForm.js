@@ -23,11 +23,13 @@ export default function useBookingForm() {
   const [values, setValues] = useState(emptyValues)
   const [done, setDone] = useState(false)
 
-  const [packageIndex, setPackageIndex] = useState(0)
-  // The deck is open while the reader is picking.
-  const [choosing, setChoosing] = useState(false)
-  // Where the deck started, so cancelling puts it back.
+  // Nothing is chosen to begin with: the request cannot be sent without a
+  // package, so the deck is what shows until one is picked.
+  const [packageIndex, setPackageIndex] = useState(null)
+  const [choosing, setChoosing] = useState(true)
+  // Which card the deck is showing; only becomes the choice on Select.
   const [deckIndex, setDeckIndex] = useState(0)
+  const [missingPackage, setMissingPackage] = useState(false)
 
   const setField = useCallback((name, value) => {
     setValues((current) => ({ ...current, [name]: value }))
@@ -38,14 +40,26 @@ export default function useBookingForm() {
   }, [])
 
   const openChooser = useCallback(() => {
-    setDeckIndex(packageIndex)
+    setDeckIndex(packageIndex ?? 0)
     setChoosing(true)
   }, [packageIndex])
 
-  const chooseDeckPackage = useCallback(() => {
-    setPackageIndex(deckIndex)
-    setChoosing(false)
-  }, [deckIndex])
+  /*
+   * `index` lets a caller choose a card it has only just moved to, which a
+   * state update would not have applied yet. It is guarded because this also
+   * runs straight off a button's onClick, where the first argument is the
+   * event.
+   */
+  const chooseDeckPackage = useCallback(
+    (index) => {
+      const next = typeof index === 'number' ? index : deckIndex
+      setDeckIndex(next)
+      setPackageIndex(next)
+      setChoosing(false)
+      setMissingPackage(false)
+    },
+    [deckIndex],
+  )
 
   const submit = useCallback(
     (event) => {
@@ -54,12 +68,19 @@ export default function useBookingForm() {
         setStep(step + 1)
         return
       }
+      // Every step can be filled in, but the request is not a request until
+      // it says which package it is for.
+      if (packageIndex === null) {
+        setMissingPackage(true)
+        setChoosing(true)
+        return
+      }
       // TODO: send { ...values, packageId } to the booking endpoint. Nothing
       // leaves the browser yet, and these answers include health information
       // about a named third party, so wire this up deliberately.
       setDone(true)
     },
-    [step],
+    [step, packageIndex],
   )
 
   const fields = useMemo(() => BOOKING_FIELDS[step] ?? [], [step])
@@ -76,7 +97,9 @@ export default function useBookingForm() {
     isLast: step === BOOKING_STEPS.length,
 
     packages: BOOKING_PACKAGES,
-    selected: BOOKING_PACKAGES[packageIndex],
+    selected: packageIndex === null ? null : BOOKING_PACKAGES[packageIndex],
+    hasPackage: packageIndex !== null,
+    missingPackage,
     packageIndex,
     setPackageIndex,
     choosing,
