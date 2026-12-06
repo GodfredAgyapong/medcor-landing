@@ -4,13 +4,17 @@ import DesktopPage from './desktop/DesktopPage'
 import LegalPage from './desktop/LegalPage'
 import MobilePage from './mobile/MobilePage'
 import MobileLegalPage from './mobile/MobileLegalPage'
+import BookingPage from './desktop/BookingPage'
+import MobileBookingPage from './mobile/MobileBookingPage'
 import { useRoutePath } from './router'
 import { findLegalDoc } from './data/legal'
+import { LINKS } from './data/links'
 
 export default function App() {
   const { isDesktop, scale } = useDesktopScale()
   const path = useRoutePath()
   const doc = findLegalDoc(path)
+  const isBooking = path === LINKS.booking
   const canvasRef = useRef(null)
   // Measured rather than assumed: a hard-coded height silently leaves dead
   // space at the bottom of the page the moment any section changes size.
@@ -20,10 +24,10 @@ export default function App() {
   // Each legal page gets its own tab title, so a shared /privacy link does
   // not read as the landing page.
   useEffect(() => {
-    document.title = doc
-      ? `${doc.title} — Medcor`
-      : 'Medcor — Every kind of care, in one place'
-  }, [doc])
+    if (doc) document.title = `${doc.title} — Medcor`
+    else if (isBooking) document.title = 'Request a booking — Medcor'
+    else document.title = 'Medcor — Every kind of care, in one place'
+  }, [doc, isBooking])
 
   useLayoutEffect(() => {
     const node = canvasRef.current
@@ -41,7 +45,9 @@ export default function App() {
   }, [isDesktop, path])
 
   if (!isDesktop) {
-    return doc ? <MobileLegalPage doc={doc} /> : <MobilePage />
+    if (doc) return <MobileLegalPage doc={doc} />
+    if (isBooking) return <MobileBookingPage />
+    return <MobilePage />
   }
 
   // The desktop design is a fixed 1440px canvas. Rather than reflowing it for
@@ -56,7 +62,7 @@ export default function App() {
           className="relative origin-top-left"
           style={{ width: DESKTOP_WIDTH, transform: `scale(${scale})` }}
         >
-          {doc ? <LegalPage doc={doc} /> : <DesktopPage />}
+          {doc ? <LegalPage doc={doc} /> : isBooking ? <BookingPage /> : <DesktopPage />}
         </div>
       </div>
     </div>

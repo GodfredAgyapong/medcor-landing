@@ -60,7 +60,7 @@ export default function FamilyCare() {
 
           <div className="flex items-center gap-4">
             <Action
-              href={linkOr(LINKS.webApp)}
+              href={LINKS.booking}
               className="flex h-10 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50 hover:opacity-90"
             >
               Request Booking

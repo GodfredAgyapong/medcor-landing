@@ -24,6 +24,9 @@ export const LINKS = {
   x: '',
   linkedin: '',
 
+  // The Request Booking flow, served by the in-app router.
+  booking: '/request-booking',
+
   // The legal pages, served by the in-app router.
   privacy: '/privacy',
   terms: '/terms',

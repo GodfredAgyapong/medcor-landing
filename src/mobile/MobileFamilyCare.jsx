@@ -75,7 +75,7 @@ export default function MobileFamilyCare() {
 
       <div className="flex w-full items-start gap-3">
         <Action
-          href={linkOr(LINKS.webApp)}
+          href={LINKS.booking}
           className="flex h-12 min-w-px flex-1 items-center justify-center rounded-full bg-brand-500 p-4 font-ui text-[14px] leading-5 font-medium whitespace-nowrap text-brand-50"
         >
           Request Booking
