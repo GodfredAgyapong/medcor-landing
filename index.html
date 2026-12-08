@@ -13,13 +13,18 @@
 
     <!--
       Favicon set, cut from the Medcor mark in src/assets/logos. The .ico
-      carries 16/32/48 for browser tabs; apple-touch-icon is full-bleed
-      green because iOS composites a transparent icon onto black.
+      carries 16/32/48 for browser tabs; apple-touch-icon is full-bleed green
+      because iOS composites a transparent icon onto black.
+
+      The ?v= is deliberate. A browser that asked this origin for an icon
+      before there was one caches the miss, and keeps showing a blank tab
+      however many times the page is reloaded. Changing the href is what
+      makes it look again; bump it if the mark ever changes.
     -->
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
     <!--
       Link preview card. og:image must be an absolute URL - Slack, WhatsApp,
