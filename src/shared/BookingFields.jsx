@@ -139,10 +139,13 @@ export default function BookingField({ field, value, onChange }) {
   )
 }
 
-/** "STEP 2 of 3" over "Your parent's details". */
-export function StepHeader({ step }) {
+/**
+ * "STEP 2 of 3" over "Your parent's details". The two lines sit 21px apart
+ * on the desktop canvas and 8px apart on a phone.
+ */
+export function StepHeader({ step, compact = false }) {
   return (
-    <div className="flex w-full flex-col gap-[21px]">
+    <div className={`flex w-full flex-col ${compact ? 'gap-2' : 'gap-[21px]'}`}>
       <p className="w-full text-[16px] leading-6 font-normal text-black">{step.label}</p>
       <p className="font-ui w-full text-[24px] leading-6 font-normal text-black">{step.title}</p>
     </div>
@@ -153,15 +156,20 @@ const BUTTON =
   'flex h-12 cursor-pointer items-center justify-center rounded-[100px] text-[16px] leading-6 ' +
   'font-normal transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2'
 
-/** Back sits at a fixed 128px; the primary takes the rest, as drawn. */
-export function FormActions({ onBack, submitLabel }) {
+/**
+ * Back sits at a fixed width and the primary takes the rest, as drawn:
+ * 128px and a 16px gap on desktop, 104px and 12px on a phone.
+ */
+export function FormActions({ onBack, submitLabel, compact = false }) {
   return (
-    <div className="flex w-full items-start gap-4">
+    <div className={`flex w-full items-start ${compact ? 'gap-3' : 'gap-4'}`}>
       {onBack ? (
         <button
           type="button"
           onClick={onBack}
-          className={`${BUTTON} w-32 shrink-0 bg-brand-50 text-brand-500 outline-brand-500`}
+          className={`${BUTTON} ${
+            compact ? 'w-[104px]' : 'w-32'
+          } shrink-0 bg-brand-50 text-brand-500 outline-brand-500`}
         >
           Back
         </button>
