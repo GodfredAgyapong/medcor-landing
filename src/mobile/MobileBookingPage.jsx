@@ -1,6 +1,7 @@
 import MobileNav from './MobileNav'
 import BookingField, { FormActions, StepHeader } from '../shared/BookingFields'
 import PackageCardMobile from '../shared/PackageCardMobile'
+import MobilePackageSheet from './MobilePackageSheet'
 import useBookingForm from '../hooks/useBookingForm'
 
 /**
@@ -10,9 +11,9 @@ import useBookingForm from '../hooks/useBookingForm'
  * the nav, 342 wide, then 24px to the form, which is a 24px stack of header,
  * fields and actions, and 32px of air underneath.
  *
- * The one piece the file does not draw is what "Change Package" opens, so
- * that is a snap row of the same summary cards — swipeable with a thumb,
- * which is how the deck was described.
+ * Choosing opens the full list as a sheet over the form, which the blur on
+ * the sheet softens. Until something is chosen the card slot holds a prompt,
+ * so arriving on the page still shows the step rather than a list.
  */
 export default function MobileBookingPage() {
   const form = useBookingForm()
@@ -22,34 +23,30 @@ export default function MobileBookingPage() {
     <div className="relative w-full overflow-x-hidden bg-white">
       <MobileNav />
       <main className="flex w-full flex-col gap-6 px-6 pt-5 pb-8">
-        {form.done ? null : form.choosing ? (
-          <div className="flex w-full flex-col gap-3">
-            <p className="text-[14px] leading-5 font-normal text-grey-900">
-              Swipe to choose a package
-            </p>
-            <div className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {form.packages.map((pkg, index) => (
-                <PackageCardMobile
-                  key={pkg.id}
-                  pkg={pkg}
-                  actionLabel="Select Package"
-                  onAction={() => form.chooseDeckPackage(index)}
-                  className="w-[318px] shrink-0 snap-center"
-                />
-              ))}
-            </div>
-            {form.hasPackage ? (
-              <button
-                type="button"
-                onClick={form.closeChooser}
-                className="cursor-pointer self-start text-[14px] leading-5 font-medium text-brand-500 underline underline-offset-4"
-              >
-                Keep {form.selected.name}
-              </button>
-            ) : null}
-          </div>
-        ) : (
+        {form.done ? null : form.hasPackage ? (
           <PackageCardMobile pkg={form.selected} onAction={form.openChooser} className="w-full" />
+        ) : (
+          /* The empty slot. Same shell as the card, so the page does not
+             jump when a package lands in it. */
+          <div className="flex w-full flex-col gap-3 rounded-[16px] bg-brand-50 p-3">
+            <div className="flex w-full flex-col gap-2 rounded-[12px] bg-white p-4">
+              <h2 className="w-full text-[16px] leading-6 font-normal text-[#0f1210]">
+                No package chosen yet
+              </h2>
+              <div className="flex w-full items-center justify-between gap-3">
+                <p className="text-[14px] leading-5 font-normal text-grey-900">
+                  Pick the care your parent needs
+                </p>
+                <button
+                  type="button"
+                  onClick={form.openChooser}
+                  className="font-ui shrink-0 cursor-pointer text-[14px] leading-5 font-medium text-brand-500 underline underline-offset-2"
+                >
+                  Select Package
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {form.done ? (
@@ -98,6 +95,15 @@ export default function MobileBookingPage() {
           </form>
         )}
       </main>
+
+      {form.choosing ? (
+        <MobilePackageSheet
+          packages={form.packages}
+          selectedId={form.selected?.id}
+          onSelect={form.chooseDeckPackage}
+          onClose={form.closeChooser}
+        />
+      ) : null}
     </div>
   )
 }

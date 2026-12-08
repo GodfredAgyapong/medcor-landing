@@ -32,7 +32,7 @@ export default function BookingPage() {
             className="pointer-events-none absolute inset-0 size-full scale-105 object-cover blur-[4.05px]"
           />
 
-          {form.choosing ? (
+          {form.choosing || !form.hasPackage ? (
             <>
               <div className="absolute top-[225px] right-0 left-0 h-[494px]">
                 <PackageDeck

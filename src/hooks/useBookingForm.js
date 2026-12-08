@@ -24,9 +24,10 @@ export default function useBookingForm() {
   const [done, setDone] = useState(false)
 
   // Nothing is chosen to begin with: the request cannot be sent without a
-  // package, so the deck is what shows until one is picked.
+  // package. Desktop shows the deck in the panel until one is picked; on a
+  // phone the list is a sheet over the form, so it waits to be asked for.
   const [packageIndex, setPackageIndex] = useState(null)
-  const [choosing, setChoosing] = useState(true)
+  const [choosing, setChoosing] = useState(false)
   // Which card the deck is showing; only becomes the choice on Select.
   const [deckIndex, setDeckIndex] = useState(0)
   const [missingPackage, setMissingPackage] = useState(false)
