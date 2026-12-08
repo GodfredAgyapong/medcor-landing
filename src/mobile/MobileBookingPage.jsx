@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import MobileNav from './MobileNav'
 import BookingField, { FormActions, StepHeader } from '../shared/BookingFields'
 import PackageCardMobile from '../shared/PackageCardMobile'
@@ -17,14 +18,23 @@ import useBookingForm from '../hooks/useBookingForm'
  */
 export default function MobileBookingPage() {
   const form = useBookingForm()
+  // The sheet belongs to this page, not to the form state: on desktop the
+  // deck is part of the panel and shows from the start, while here it is
+  // over the form and only opens when it is asked for.
+  const [sheetOpen, setSheetOpen] = useState(false)
   const blockedOnPackage = form.isLast && !form.hasPackage
+
+  const onSubmit = (event) => {
+    if (blockedOnPackage) setSheetOpen(true)
+    form.submit(event)
+  }
 
   return (
     <div className="relative w-full overflow-x-hidden bg-white">
       <MobileNav />
       <main className="flex w-full flex-col gap-6 px-6 pt-5 pb-8">
         {form.done ? null : form.hasPackage ? (
-          <PackageCardMobile pkg={form.selected} onAction={form.openChooser} className="w-full" />
+          <PackageCardMobile pkg={form.selected} onAction={() => setSheetOpen(true)} className="w-full" />
         ) : (
           /* The empty slot. Same shell as the card, so the page does not
              jump when a package lands in it. */
@@ -39,7 +49,7 @@ export default function MobileBookingPage() {
                 </p>
                 <button
                   type="button"
-                  onClick={form.openChooser}
+                  onClick={() => setSheetOpen(true)}
                   className="font-ui shrink-0 cursor-pointer text-[14px] leading-5 font-medium text-brand-500 underline underline-offset-2"
                 >
                   Select Package
@@ -61,7 +71,7 @@ export default function MobileBookingPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={form.submit} className="flex w-full flex-col gap-6">
+          <form onSubmit={onSubmit} className="flex w-full flex-col gap-6">
             <StepHeader step={form.current} compact />
 
             <div className="flex w-full flex-col gap-6">
@@ -96,12 +106,15 @@ export default function MobileBookingPage() {
         )}
       </main>
 
-      {form.choosing ? (
+      {sheetOpen ? (
         <MobilePackageSheet
           packages={form.packages}
           selectedId={form.selected?.id}
-          onSelect={form.chooseDeckPackage}
-          onClose={form.closeChooser}
+          onSelect={(index) => {
+            form.chooseDeckPackage(index)
+            setSheetOpen(false)
+          }}
+          onClose={() => setSheetOpen(false)}
         />
       ) : null}
     </div>
