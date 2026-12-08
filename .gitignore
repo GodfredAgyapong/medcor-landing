@@ -4,6 +4,11 @@ dist
 *.local
 .vercel
 
+# Secrets. The Resend key belongs in Vercel's environment variables.
+.env
+.env.*
+!.env.example
+
 # Uncompressed Figma exports. Every one of these has an optimised .webp twin
 # next to it, and only the .webp files are imported by the build — keeping the
 # originals out of the repo saves ~26 MB. They are re-creatable by exporting

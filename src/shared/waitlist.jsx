@@ -58,14 +58,18 @@ const PANEL =
   'lg:w-[480px] lg:rounded-[24px] lg:px-10 lg:pt-6 lg:pb-10'
 
 const PRIMARY =
-  'flex h-12 w-full cursor-pointer items-center justify-center rounded-[100px] bg-brand-500 ' +
-  'font-ui text-[14px] leading-5 font-medium text-brand-50 transition-opacity hover:opacity-90 ' +
+  'flex h-12 w-full items-center justify-center rounded-[100px] bg-brand-500 ' +
+  'font-ui text-[14px] leading-5 font-medium text-brand-50 transition-opacity ' +
+  'not-disabled:cursor-pointer hover:not-disabled:opacity-90 disabled:opacity-70 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500'
 
 function WaitlistDialog({ done, onJoined, onClose }) {
   const panelRef = useRef(null)
   const emailRef = useRef(null)
   const [email, setEmail] = useState('')
+  // 'idle' | 'sending' | 'error'
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
 
   // Nothing behind the dialog should scroll while it is open.
   useEffect(() => {
@@ -110,11 +114,37 @@ function WaitlistDialog({ done, onJoined, onClose }) {
     if (!done) emailRef.current?.focus()
   }, [done])
 
-  const onSubmit = (event) => {
+  /*
+   * The success screen only appears once the server says the address is in.
+   * Anything else leaves the form up with the reason, because telling someone
+   * they are on a list they are not on is worse than asking them to retry.
+   */
+  const onSubmit = async (event) => {
     event.preventDefault()
-    // TODO: post `email` to the waitlist endpoint. Nothing is stored yet —
-    // the address goes no further than this component.
-    onJoined()
+    if (status === 'sending') return
+    setStatus('sending')
+    setError('')
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const body = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setStatus('error')
+        setError(body.error || 'Something went wrong. Please try again.')
+        return
+      }
+
+      setStatus('idle')
+      onJoined()
+    } catch {
+      setStatus('error')
+      setError('We could not reach the server. Check your connection and try again.')
+    }
   }
 
   return (
@@ -195,14 +225,29 @@ function WaitlistDialog({ done, onJoined, onClose }) {
                   autoComplete="email"
                   placeholder="you@example.com"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  disabled={status === 'sending'}
+                  aria-describedby={error ? 'waitlist-error' : undefined}
+                  onChange={(event) => {
+                    setEmail(event.target.value)
+                    if (error) setError('')
+                  }}
                   className="h-[52px] w-full rounded-[12px] border border-[#c2c2c2] bg-white px-5 text-[16px] text-ink-500 outline-none placeholder:text-[#6b6f6c] focus-visible:border-brand-500 lg:border-grey-100"
                 />
               </div>
 
-              <button type="submit" className={PRIMARY}>
-                Join Waitlist
+              <button type="submit" disabled={status === 'sending'} className={PRIMARY}>
+                {status === 'sending' ? 'Joining…' : 'Join Waitlist'}
               </button>
+
+              {error ? (
+                <p
+                  id="waitlist-error"
+                  role="alert"
+                  className="w-full text-center text-[14px] leading-5 font-medium text-[#8c2f23]"
+                >
+                  {error}
+                </p>
+              ) : null}
 
               <p className="w-full text-center text-[14px] leading-5 font-normal text-grey-900">
                 We’ll only use your email for Medcor waitlist and launch updates.
